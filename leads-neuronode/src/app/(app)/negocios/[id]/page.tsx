@@ -6,6 +6,7 @@ import { GuionLlamada } from "@/components/GuionLlamada";
 import { AreaTexto, Boton, Card, EtiquetaEstado } from "@/components/ui";
 import { enlaceSeguro, fechaHora, telefonoBonito, webCorta } from "@/lib/formato";
 import { montarGuion, type Guion } from "@/lib/guion";
+import { leerPerfil } from "@/lib/perfil";
 import { getSesion } from "@/lib/sesion";
 import { CANAL_HISTORIAL_TXT, ESTADO_TXT, SECTOR_TXT, type Contacto, type Diagnostico, type Negocio, type Propuesta } from "@/lib/tipos";
 import { FormContacto } from "./FormContacto";
@@ -44,6 +45,9 @@ export default async function Ficha({ params }: { params: Promise<{ id: string }
   const web = enlaceSeguro(n.web);
   const ig = enlaceSeguro(n.instagram);
   const fuente = enlaceSeguro(n.fuente_url);
+  // A infoproductores y coaches les escribe Brian con sus palabras: no se enseñan textos hechos.
+  const escribeBrian = n.sector === "infoproducto";
+  const perfil = leerPerfil(n.notas);
 
   return (
     <>
@@ -138,8 +142,22 @@ export default async function Ficha({ params }: { params: Promise<{ id: string }
           <FormContacto negocioId={n.id} />
         </Bloque>
 
+        {escribeBrian && (
+          <div className="order-first lg:col-span-2">
+            <Bloque titulo="Para escribirle tú">
+              <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="rounded-xl bg-soft p-3"><dt className="text-xs font-bold text-muted">Seguidores</dt><dd className="text-lg font-bold">{perfil.seguidores ?? "Por confirmar"}</dd></div>
+                <div className="rounded-xl bg-soft p-3"><dt className="text-xs font-bold text-muted">Palabra que usa</dt><dd className="text-lg font-bold text-brand">{perfil.palabra ?? "Por confirmar"}</dd></div>
+                <div className="rounded-xl bg-soft p-3"><dt className="text-xs font-bold text-muted">Qué vende</dt><dd className="font-bold">{perfil.vende ?? "Por confirmar"}</dd></div>
+                <div className="rounded-xl bg-soft p-3"><dt className="text-xs font-bold text-muted">Ciudad</dt><dd className="font-bold">{perfil.ciudad ?? "Por confirmar"}</dd></div>
+              </dl>
+              <p className="mt-3 text-sm text-muted">El detalle para empezar la conversación y el enlace a su publicación están en «Lo que hemos visto».</p>
+            </Bloque>
+          </div>
+        )}
+
         {/* A quien se le escribe por Instagram, el mensaje listo para copiar va lo primero. */}
-        <div className={guion.secuenciaDM.length > 0 ? "order-first lg:col-span-2" : "lg:col-span-2"}>
+        {!escribeBrian && <div className={guion.secuenciaDM.length > 0 ? "order-first lg:col-span-2" : "lg:col-span-2"}>
           <Bloque titulo={guion.secuenciaDM.length > 0 ? "Cómo contactarle" : "Guion de la llamada"}>
             <GuionLlamada guion={guion} />
             {p?.mensaje_corto && (
@@ -149,7 +167,7 @@ export default async function Ficha({ params }: { params: Promise<{ id: string }
               </div>
             )}
           </Bloque>
-        </div>
+        </div>}
 
         <Bloque titulo="Historial">
           {(contactos ?? []).length === 0 ? (

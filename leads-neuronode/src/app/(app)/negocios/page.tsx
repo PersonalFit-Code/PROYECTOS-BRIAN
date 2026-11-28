@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TarjetaNegocio, type NegocioConDolor } from "@/components/TarjetaNegocio";
 import { Boton, Campo, Selector, Titulo, Vacio, claseBoton } from "@/components/ui";
+import { tocaVolver } from "@/lib/perfil";
 import { getSesion } from "@/lib/sesion";
 import { COMUNIDADES, ESTADOS, ESTADO_TXT, SECTORES, SECTOR_TXT, type Estado, type Sector } from "@/lib/tipos";
 
@@ -9,7 +10,7 @@ export const metadata: Metadata = { title: "Negocios" };
 
 const POR_PAGINA = 40;
 
-type Filtros = { q?: string; comunidad?: string; sector?: string; estado?: string; pagina?: string };
+type Filtros = { q?: string; comunidad?: string; sector?: string; estado?: string; pagina?: string; seguimiento?: string };
 
 export default async function Negocios({ searchParams }: { searchParams: Promise<Filtros> }) {
   const { db } = await getSesion();
@@ -19,17 +20,24 @@ export default async function Negocios({ searchParams }: { searchParams: Promise
   const comunidad = COMUNIDADES.find((c) => c === f.comunidad);
   const sector = SECTORES.find((s) => s === f.sector);
   const estado = ESTADOS.find((e) => e === f.estado);
+  const seguimiento = f.seguimiento === "1";
 
-  let consulta = db.from("negocios").select("*, diagnosticos(dolor)", { count: "exact" });
+  let consulta = db.from("negocios").select("*, diagnosticos(dolor), contactos(creado)", { count: "exact" });
   // Los comodines de «ilike» se escapan: lo que escribe el usuario se busca tal cual.
   if (q) consulta = consulta.ilike("nombre", `%${q.replace(/[\\%_]/g, "\\$&")}%`);
   if (comunidad) consulta = consulta.eq("comunidad", comunidad);
   if (sector) consulta = consulta.eq("sector", sector);
   if (estado) consulta = consulta.eq("estado", estado);
-  const { data, count } = await consulta.order("nombre").range((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA - 1);
-  const negocios = (data ?? []) as NegocioConDolor[];
-  const total = count ?? 0;
-  const paginas = Math.max(1, Math.ceil(total / POR_PAGINA));
+  // «Toca volver a escribir»: esperando respuesta y el último mensaje tiene más de 3 días. Se filtra
+  // aquí porque depende de la fecha del último contacto; sin paginar, son pocos.
+  if (seguimiento) consulta = consulta.eq("estado", "esperando");
+  const { data, count } = seguimiento
+    ? await consulta.order("nombre")
+    : await consulta.order("nombre").range((pagina - 1) * POR_PAGINA, pagina * POR_PAGINA - 1);
+  let negocios = (data ?? []) as NegocioConDolor[];
+  if (seguimiento) negocios = negocios.filter((n) => tocaVolver(n.estado, n.contactos));
+  const total = seguimiento ? negocios.length : (count ?? 0);
+  const paginas = seguimiento ? 1 : Math.max(1, Math.ceil(total / POR_PAGINA));
 
   const enlace = (p: number) => {
     const sp = new URLSearchParams();
@@ -37,6 +45,7 @@ export default async function Negocios({ searchParams }: { searchParams: Promise
     if (comunidad) sp.set("comunidad", comunidad);
     if (sector) sp.set("sector", sector);
     if (estado) sp.set("estado", estado);
+    if (seguimiento) sp.set("seguimiento", "1");
     if (p > 1) sp.set("pagina", String(p));
     const s = sp.toString();
     return s ? `/negocios?${s}` : "/negocios";
@@ -45,6 +54,12 @@ export default async function Negocios({ searchParams }: { searchParams: Promise
   return (
     <>
       <Titulo sub={`${total} ${total === 1 ? "negocio" : "negocios"}`}>Negocios</Titulo>
+
+      <p className="mb-4 flex flex-wrap gap-2">
+        <Link href={seguimiento ? "/negocios" : "/negocios?seguimiento=1"} className={claseBoton(seguimiento ? "primario" : "suave")}>
+          {seguimiento ? "Ver todos" : "Toca volver a escribir (más de 3 días sin respuesta)"}
+        </Link>
+      </p>
 
       <form className="mb-6 grid gap-3 rounded-2xl border border-line bg-side p-4 sm:grid-cols-2 lg:grid-cols-5" role="search">
         <Campo etiqueta="Buscar por nombre" name="q" defaultValue={q} type="search" />

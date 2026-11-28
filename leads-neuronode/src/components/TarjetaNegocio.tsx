@@ -1,16 +1,25 @@
-import { AtSign, ChevronRight, Globe, MapPin, Phone } from "lucide-react";
+import { AtSign, ChevronRight, Globe, MapPin, Phone, RotateCcw } from "lucide-react";
 import Link from "next/link";
+import { BotonEscrito } from "@/components/BotonEscrito";
 import { EtiquetaEstado } from "@/components/ui";
 import { enlaceSeguro, telefonoBonito, webCorta } from "@/lib/formato";
+import { leerPerfil, tocaVolver } from "@/lib/perfil";
 import { SECTOR_TXT, type Negocio } from "@/lib/tipos";
 
-export type NegocioConDolor = Negocio & { diagnosticos: { dolor: string }[] };
+export type NegocioConDolor = Negocio & { diagnosticos: { dolor: string }[]; contactos?: { creado: string }[] };
+
+/** Estados en los que tiene sentido marcar «ya le he escrito» desde la lista. */
+const PARA_ESCRIBIR = ["pendiente", "esperando", "volver", "sin_respuesta"];
 
 /** Fila de un negocio: lo justo para decidir a quién llamar y entrar en su ficha. */
 export function TarjetaNegocio({ n }: { n: NegocioConDolor }) {
   const web = enlaceSeguro(n.web);
   const ig = enlaceSeguro(n.instagram);
-  const dolor = n.diagnosticos[0]?.dolor ?? n.notas;
+  const perfil = leerPerfil(n.notas);
+  const tienePerfil = Boolean(perfil.seguidores || perfil.palabra);
+  const dolor = n.diagnosticos[0]?.dolor ?? (tienePerfil ? null : n.notas);
+  const volver = tocaVolver(n.estado, n.contactos);
+  const canal = n.instagram || n.sector === "infoproducto" ? "instagram" : n.telefono ? "whatsapp" : "formulario";
   return (
     <li className="rounded-2xl border border-line bg-bg p-4">
       <div className="flex items-start justify-between gap-3">
@@ -30,8 +39,22 @@ export function TarjetaNegocio({ n }: { n: NegocioConDolor }) {
         </div>
         <EtiquetaEstado estado={n.estado} />
       </div>
+      {volver && (
+        <p className="tono-ambar mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold">
+          <RotateCcw className="size-3.5" aria-hidden />
+          Toca volver a escribir: hace más de 3 días
+        </p>
+      )}
+      {tienePerfil && (
+        <p className="mt-2 flex flex-wrap gap-1.5 text-xs font-bold">
+          {perfil.seguidores && <span className="rounded-full bg-soft px-2.5 py-1">{perfil.seguidores} seguidores</span>}
+          {perfil.palabra && <span className="rounded-full bg-soft px-2.5 py-1 text-brand">{perfil.palabra}</span>}
+          {perfil.vende && <span className="rounded-full bg-soft px-2.5 py-1">Vende: {perfil.vende}</span>}
+        </p>
+      )}
       {dolor && <p className="mt-2 text-sm">{dolor}</p>}
       <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold">
+        {PARA_ESCRIBIR.includes(n.estado) && <BotonEscrito negocioId={n.id} canal={canal} estado={n.estado} />}
         {n.telefono && (
           <a href={`tel:+34${n.telefono}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-soft px-3 text-brand hover:brightness-95">
             <Phone className="size-4" aria-hidden />
