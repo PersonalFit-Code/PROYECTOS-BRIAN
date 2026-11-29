@@ -11,6 +11,35 @@ export function telefonoBonito(t: string | null): string {
   return `${d.slice(0, 3)} ${d.slice(3, 5)} ${d.slice(5, 7)} ${d.slice(7)}`;
 }
 
+/** Solo los dígitos del teléfono, con el prefijo de España si no trae otro: 988123456 → 34988123456. */
+export function telefonoInternacional(t: string | null): string | null {
+  if (!t) return null;
+  const limpio = t.trim();
+  const d = limpio.replace(/\D/g, "");
+  if (!d) return null;
+  if (limpio.startsWith("+") || limpio.startsWith("00")) return d.replace(/^00/, "");
+  return d.length === 9 ? `34${d}` : d;
+}
+
+/** Enlace para llamar. */
+export function enlaceLlamar(t: string | null): string | null {
+  const d = telefonoInternacional(t);
+  return d ? `tel:+${d}` : null;
+}
+
+/** Enlace para abrir un chat de WhatsApp con ese número. */
+export function enlaceWhatsapp(t: string | null): string | null {
+  const d = telefonoInternacional(t);
+  return d ? `https://wa.me/${d}` : null;
+}
+
+/** Enlace de correo, solo si parece un correo de verdad (lo que viene de fuera no puede colar otra cosa). */
+export function enlaceCorreo(e: string | null): string | null {
+  if (!e) return null;
+  const c = e.trim();
+  return /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(c) ? `mailto:${c}` : null;
+}
+
 /** Quita el protocolo y la barra final para enseñar una web: https://www.x.es/ → x.es */
 export function webCorta(u: string | null): string {
   if (!u) return "";

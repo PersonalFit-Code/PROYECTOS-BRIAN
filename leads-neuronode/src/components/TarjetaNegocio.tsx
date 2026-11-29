@@ -1,8 +1,8 @@
-import { AtSign, ChevronRight, Globe, MapPin, Phone, RotateCcw } from "lucide-react";
+import { AtSign, ChevronRight, Globe, Mail, MapPin, MessageCircle, Phone, RotateCcw } from "lucide-react";
 import Link from "next/link";
-import { BotonEscrito } from "@/components/BotonEscrito";
+import { BotonEscrito, type CanalContacto } from "@/components/BotonEscrito";
 import { EtiquetaEstado } from "@/components/ui";
-import { enlaceSeguro, telefonoBonito, webCorta } from "@/lib/formato";
+import { enlaceCorreo, enlaceLlamar, enlaceSeguro, enlaceWhatsapp, telefonoBonito, webCorta } from "@/lib/formato";
 import { leerPerfil, tocaVolver } from "@/lib/perfil";
 import { SECTOR_TXT, type Negocio } from "@/lib/tipos";
 
@@ -19,7 +19,14 @@ export function TarjetaNegocio({ n }: { n: NegocioConDolor }) {
   const tienePerfil = Boolean(perfil.seguidores || perfil.palabra);
   const dolor = n.diagnosticos[0]?.dolor ?? (tienePerfil ? null : n.notas);
   const volver = tocaVolver(n.estado, n.contactos);
-  const canal = n.instagram || n.sector === "infoproducto" ? "instagram" : n.telefono ? "whatsapp" : "formulario";
+  const llamar = enlaceLlamar(n.telefono);
+  const whatsapp = enlaceWhatsapp(n.telefono);
+  const correo = enlaceCorreo(n.email_generico);
+  const canales: CanalContacto[] = [
+    ...(ig || n.sector === "infoproducto" ? (["instagram"] as const) : []),
+    ...(llamar ? (["llamada", "whatsapp"] as const) : []),
+    ...(correo ? (["correo"] as const) : []),
+  ];
   return (
     <li className="rounded-2xl border border-line bg-bg p-4">
       <div className="flex items-start justify-between gap-3">
@@ -54,11 +61,23 @@ export function TarjetaNegocio({ n }: { n: NegocioConDolor }) {
       )}
       {dolor && <p className="mt-2 text-sm">{dolor}</p>}
       <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold">
-        {PARA_ESCRIBIR.includes(n.estado) && <BotonEscrito negocioId={n.id} canal={canal} estado={n.estado} />}
-        {n.telefono && (
-          <a href={`tel:+34${n.telefono}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-soft px-3 text-brand hover:brightness-95">
+        {PARA_ESCRIBIR.includes(n.estado) && <BotonEscrito negocioId={n.id} canales={canales} estado={n.estado} />}
+        {llamar && (
+          <a href={llamar} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-soft px-3 text-brand hover:brightness-95">
             <Phone className="size-4" aria-hidden />
             {telefonoBonito(n.telefono)}
+          </a>
+        )}
+        {whatsapp && (
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 hover:bg-soft">
+            <MessageCircle className="size-4" aria-hidden />
+            WhatsApp
+          </a>
+        )}
+        {correo && (
+          <a href={correo} className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-3 hover:bg-soft">
+            <Mail className="size-4" aria-hidden />
+            <span className="max-w-48 truncate">{n.email_generico}</span>
           </a>
         )}
         {web && (
@@ -74,6 +93,7 @@ export function TarjetaNegocio({ n }: { n: NegocioConDolor }) {
           </a>
         )}
       </div>
+      {(whatsapp || correo) && <p className="mt-2 text-xs text-muted">WhatsApp y correo: solo después de hablar con él o si te lo ha pedido. Llamar sí puedes.</p>}
     </li>
   );
 }

@@ -60,10 +60,10 @@ export async function guardarNotas(form: FormData): Promise<void> {
   revalidatePath(`/negocios/${negocioId}`);
 }
 
-/** Canales por los que se le escribe a alguien (no la llamada, que tiene resultado inmediato). */
-const CANALES_ESCRITO = ["instagram", "whatsapp", "formulario"] as const;
+/** Canales que se apuntan con un toque desde la lista o la ficha («ya le he contactado»). */
+const CANALES_ESCRITO = ["instagram", "whatsapp", "formulario", "llamada", "correo"] as const;
 
-/** «Ya le he escrito»: apunta el contacto y deja el negocio esperando respuesta, sin rellenar nada más. */
+/** «Ya le he contactado»: apunta el contacto y deja el negocio esperando respuesta, sin rellenar nada más. */
 export async function yaEscrito(negocioId: string, canal: string): Promise<string | null> {
   const { db, userId } = await getSesion();
   if (!UUID.test(negocioId) || !(CANALES_ESCRITO as readonly string[]).includes(canal)) throw new Error("Datos no válidos.");

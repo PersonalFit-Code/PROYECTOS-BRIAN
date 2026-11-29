@@ -1,10 +1,10 @@
-import { AtSign, ArrowLeft, Globe, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { AtSign, ArrowLeft, Globe, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GuionLlamada } from "@/components/GuionLlamada";
 import { AreaTexto, Boton, Card, EtiquetaEstado } from "@/components/ui";
-import { enlaceSeguro, fechaHora, telefonoBonito, webCorta } from "@/lib/formato";
+import { enlaceCorreo, enlaceLlamar, enlaceSeguro, enlaceWhatsapp, fechaHora, telefonoBonito, webCorta } from "@/lib/formato";
 import { montarGuion, type Guion } from "@/lib/guion";
 import { leerPerfil } from "@/lib/perfil";
 import { getSesion } from "@/lib/sesion";
@@ -70,10 +70,16 @@ export default async function Ficha({ params }: { params: Promise<{ id: string }
           </span>
         </p>
         <div className="mt-4 flex flex-wrap gap-2 font-bold">
-          {n.telefono && (
-            <a href={`tel:+34${n.telefono}`} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-white hover:brightness-110">
+          {enlaceLlamar(n.telefono) && (
+            <a href={enlaceLlamar(n.telefono)!} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 text-white hover:brightness-110">
               <Phone className="size-4" aria-hidden />
               Llamar al {telefonoBonito(n.telefono)}
+            </a>
+          )}
+          {enlaceWhatsapp(n.telefono) && (
+            <a href={enlaceWhatsapp(n.telefono)!} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-4 hover:bg-soft">
+              <MessageCircle className="size-4" aria-hidden />
+              WhatsApp
             </a>
           )}
           {web && (
@@ -92,14 +98,20 @@ export default async function Ficha({ params }: { params: Promise<{ id: string }
         {n.email_generico && (
           <p className="mt-3 flex flex-wrap items-center gap-2 text-sm">
             <Mail className="size-4 text-muted" aria-hidden />
-            <span>{n.email_generico}</span>
+            {enlaceCorreo(n.email_generico) ? (
+              <a href={enlaceCorreo(n.email_generico)!} className="font-bold text-brand underline-offset-2 hover:underline">
+                {n.email_generico}
+              </a>
+            ) : (
+              <span>{n.email_generico}</span>
+            )}
             {permisos ? (
               <span className="tono-verde inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold">
                 <ShieldCheck className="size-3.5" aria-hidden />
                 Ha pedido el correo
               </span>
             ) : (
-              <span className="tono-gris rounded-full px-2.5 py-0.5 text-xs font-bold">No escribir hasta que lo pida</span>
+              <span className="tono-gris rounded-full px-2.5 py-0.5 text-xs font-bold">Correo: solo después de hablar con él</span>
             )}
           </p>
         )}
