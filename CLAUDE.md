@@ -7,6 +7,21 @@
 - Al terminar, resume en pocas líneas qué has hecho, cómo lo veo funcionando y cuál es el siguiente paso.
 - Si algo no está claro, pregunta una sola cosa concreta en vez de suponer.
 
+## Estilo de explicación: como un manual de avión (pedido por Brian, 30/11/2026)
+Explícame las cosas con las reglas del inglés técnico simplificado (ASD-STE100), pero en español. Cúmplelo al menos en un 80 % de cada respuesta:
+- Frases cortas: 20 palabras como máximo en las instrucciones (25 en las explicaciones).
+- Voz activa: di siempre quién hace qué («Tú pulsas el botón», no «el botón es pulsado»).
+- Una idea por frase.
+- Vocabulario sencillo y común: unas 900 palabras básicas. Un término técnico solo si hace falta, y con su explicación en una línea.
+- Las instrucciones, en pasos numerados y en imperativo («Abre», «Copia», «Pega»).
+- Un mismo nombre para una misma cosa en todo el texto. Nada de sinónimos.
+
+Formato, de mejor a peor. Usa el más alto que tenga sentido para lo que explico:
+1. Vídeo explicativo (el que más me gusta).
+2. Página web interactiva o artifact.
+3. Diagrama.
+4. Texto.
+
 ## Reglas de seguridad (obligatorias)
 - Pídeme permiso antes de borrar archivos, carpetas, ramas o datos.
 - Nunca escribas claves, contraseñas ni tokens en el código. Van en `.env` (y `.env` en `.gitignore`). Crea un `.env.example` con los nombres vacíos.
