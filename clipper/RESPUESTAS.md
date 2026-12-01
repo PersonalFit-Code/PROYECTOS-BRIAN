@@ -25,3 +25,15 @@
 18. "Pregunta para los que ya lo habéis acabado: ¿qué es lo primero que hicisteis en el modo libre? 👀"
 19. "La mansión más grande del mapa y el garaje sigue sin caberme todo lo que he robado 😂🏠"
 20. "Ojo: hay códigos en las guías que no coinciden con los paneles. Probad antes de rendiros 🔐"
+
+## Semana 30 nov 2026
+21. "El fondo del mar de GTA 6 está mejor hecho que la mitad de los juegos de buceo que existen 🌊"
+22. "Lo de vender cromos por 800 $ me ha cambiado la forma de jugar: ahora voy mirando el suelo por toda Vice City 🃏"
+23. "¿Alguien más ha encontrado el easter egg alien completo? La parte del código de la nave me costó la vida 👽"
+24. "Consejo gratis: antes de robar el Bugatti, guardad partida. Me lo agradeceréis 🏎️💥"
+25. "Esconderse en el bus de la poli funciona… hasta que sacan a los perros 🐕🚌"
+26. "La gente corriendo la historia y yo llevo 20 horas mirando caimanes pelearse 🐊"
+27. "Ojo con los camiones cuando cojáis botín en la calle. Lo digo por experiencia 💀"
+28. "Ir por Vice City y que un doberman callejero se te pegue sin más… yo ya le he puesto nombre 🐕"
+29. "¿Cuál es el secreto que más os ha flipado hasta ahora? Yo voto por el QR que funciona con el móvil real 📱"
+30. "Jimmy De Santa haciendo cola en tu discoteca es lo más GTA que he visto este año 😂"
