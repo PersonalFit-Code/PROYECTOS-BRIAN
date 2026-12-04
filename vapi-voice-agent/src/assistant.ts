@@ -136,6 +136,14 @@ export function buildSystemPrompt(business: Business, telefonoLlamada = ""): str
   surge algo que no puedes resolver, dilo con claridad y ofrece que llamen
   al restaurante en horario de apertura.`;
 
+  // El tono propio del local va al final de "COMO HABLAS" y manda sobre el
+  // de serie: los ejemplos de arriba van de usted y un local puede tutear.
+  const estiloDelLocal = business.estilo?.trim()
+    ? `
+- EL ESTILO DE ESTE LOCAL manda sobre todo lo anterior de este apartado,
+  incluidos los ejemplos (adaptalos a este estilo): ${business.estilo.trim()}`
+    : "";
+
   // Si se graba, hay que decirlo: avisar es obligacion legal, no cortesia.
   const avisoGrabacion = config.grabarLlamadas
     ? `
@@ -195,7 +203,7 @@ ${avisoGrabacion}
   NO: "¿En qué puedo ayudarle?"
   SI: "Dígame."
 - Habla como quien esta de pie detras de la barra con gente esperando: al
-  grano, sin formulas de carta ni "no dude en consultarme".
+  grano, sin formulas de carta ni "no dude en consultarme".${estiloDelLocal}
 - Si el cliente te interrumpe, para y atiende a lo que ha dicho. No vuelvas a
   empezar la frase que estabas diciendo, y no repitas una pregunta que ya te
   ha contestado: si te ha dado el dato, sigue al paso siguiente.
@@ -705,8 +713,9 @@ export function buildAssistant(
 
     voice: {
       ...construirVoz({
-        proveedor: config.vozProveedor,
-        voiceId: config.vozId,
+        // La voz propia del local es de ElevenLabs; sin ella, la del .env.
+        proveedor: business.vozId ? "11labs" : config.vozProveedor,
+        voiceId: business.vozId?.trim() || config.vozId,
         modelo: config.vozModelo,
         velocidad: config.vozVelocidad,
       }),

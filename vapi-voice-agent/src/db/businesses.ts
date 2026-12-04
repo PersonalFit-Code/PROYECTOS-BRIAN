@@ -114,6 +114,10 @@ export function camposQueFaltan(valor: unknown): string[] {
     faltan.push('saludo (tiene que decir "asistente virtual")');
   }
 
+  for (const campo of ["estilo", "vozId"]) {
+    if (doc[campo] !== undefined && !esTextoNoVacio(doc[campo])) faltan.push(campo);
+  }
+
   // La sugerencia se dice tal cual: en blanco seria una frase vacia.
   if (doc.sugerencia !== undefined && !esTextoNoVacio(doc.sugerencia)) {
     faltan.push("sugerencia");

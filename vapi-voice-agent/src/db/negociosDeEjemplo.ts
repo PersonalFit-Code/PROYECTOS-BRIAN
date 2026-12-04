@@ -7,11 +7,16 @@
  */
 
 import { LA_VITA_BUONA } from "./lavitabuona";
+import { PIZZA_BONNA } from "./pizzabonna";
 import type { Business } from "./types";
 
 export const EJEMPLOS: Record<string, Business> = {
   // Su carta son 63 platos y vive aparte, en lavitabuona.ts.
   lavitabuona: LA_VITA_BUONA,
+
+  // Otro local, a dos portales del anterior: no confundirlos. Su carta esta
+  // incompleta y vive en pizzabonna.ts.
+  pizzabonna: PIZZA_BONNA,
 
   // La misma carta, pero tomando pedidos a todas horas: para probar una llamada
   // fuera de su horario real (la cocina cierra de 16:00 a 19:00 y los lunes)

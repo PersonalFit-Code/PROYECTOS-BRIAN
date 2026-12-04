@@ -111,6 +111,17 @@ export interface Business {
    * en el .env), el agente ofrece que llamen al restaurante.
    */
   telefonoTraspaso?: string;
+  /**
+   * Como habla el agente en este local, si no es el tono de serie (de usted).
+   * Texto libre que se añade al final de "COMO HABLAS" y manda sobre lo
+   * anterior: tuteo, expresiones de la zona, un personaje. Opcional.
+   */
+  estilo?: string;
+  /**
+   * Voz propia de ElevenLabs para este local (el identificador de la Voice
+   * Library). Opcional: sin ella se usa la del .env.
+   */
+  vozId?: string;
 }
 
 /** Como quiere el cliente recibir el pedido. */
