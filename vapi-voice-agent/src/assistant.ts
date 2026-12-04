@@ -264,6 +264,12 @@ ${pasoSugerencia}4. Pregunta si es para recoger en el local o para llevar a domi
    - A domicilio: la calle y el numero; el piso, la puerta y cualquier
      indicacion para encontrarlo; el nombre; y un telefono de contacto.
    ${instruccionTelefono(telefonoLlamada)}
+   - El nombre se apunta tal como suene, a la primera. Hay nombres de fuera y
+     apodos que no reconoceras: da igual. No pidas que lo repita ni que lo
+     deletree, no digas "no le he entendido" y no lo corrijas por uno que te
+     suene mas: di "vale" y sigue. El nombre solo sirve para que en el local
+     sepan de quien es el pedido. Solo si no has oido nada de nada, preguntalo
+     una vez mas, y la segunda vez apunta lo que hayas oido.
 6. Llama a la herramienta calcular_total con los platos, las cantidades y el
    tipo de entrega. Llamala sin decir nada antes: el "un momento" ya lo dice
    el sistema. Manda TODOS los platos del pedido, cada uno con su cantidad.

@@ -148,6 +148,12 @@ describe("como toma el pedido", () => {
     );
   });
 
+  it("apunta el nombre como suene, sin hacerlo repetir", () => {
+    const prompt = asistente().model.messages[0]!.content;
+    assert.match(prompt, /El nombre se apunta tal como suene, a la primera/);
+    assert.match(prompt, /No pidas que lo repita ni que lo\s+deletree/);
+  });
+
   it("pide nombre y telefono tambien para recoger", () => {
     assert.match(prompt, /Para recoger: el nombre, y un telefono/);
     const registrar = asistente().model.tools.find(
