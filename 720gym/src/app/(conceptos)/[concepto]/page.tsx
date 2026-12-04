@@ -204,7 +204,7 @@ export default async function PaginaConcepto({ params }: { params: Promise<{ con
             {c.foto ? (
               <div className="relative">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-suelo">
-                  <Image src={c.foto} alt={`${c.titulo} en 720GYM CLUB`} fill priority sizes="(min-width:1024px) 46vw, 92vw" className="object-cover" />
+                  <Image src={c.foto} alt={`${c.titulo} en 720GYM CLUB`} fill priority sizes="(min-width:1024px) 46vw, 92vw" className="object-cover" style={c.fotoPos ? { objectPosition: c.fotoPos } : undefined} />
                 </div>
                 <SelloConcepto logo={c.logo} nombre={c.nombre} className="absolute -bottom-5 left-5 size-24 rounded-3xl shadow-2xl sm:size-28" />
               </div>

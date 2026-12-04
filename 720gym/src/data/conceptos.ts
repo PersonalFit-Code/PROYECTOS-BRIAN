@@ -49,6 +49,8 @@ export interface Concepto {
   texto: string;
   chips: string[];
   foto?: string;
+  /** Encuadre de la foto principal (object-position) cuando es vertical. */
+  fotoPos?: string;
   galeria?: { src: string; alt: string; vertical?: boolean }[];
   bloque: { titulo: string; intro?: string; tarjetas: { titulo: string; texto: string }[]; pasos?: boolean; nota?: string };
   destacados?: { titulo: string; texto: string }[];
@@ -647,6 +649,9 @@ export const conceptos: Concepto[] = [
     lema: "Prevención. Técnica. Respuesta.",
     texto: "Un sistema de defensa personal basado en la prevención, la técnica y el aprendizaje progresivo.",
     chips: ["Krav Maga Civil", "Krav Maga Operativo", "Trabajo progresivo"],
+    foto: fotos.kravEntrenamiento.src,
+    fotoPos: "50% 18%",
+    galeria: [fotos.kravEntrenamiento, fotos.kravClase],
     bloque: {
       titulo: "Dos formas de entrenar Krav Maga",
       intro: "Dos líneas de entrenamiento adaptadas a perfiles y necesidades diferentes.",

@@ -38,6 +38,9 @@ export const fotos = {
   brazosAgarre: { src: "/fotos/brazos-agarre.webp", grande: "/fotos/brazos-agarre-grande.webp", alt: "Agarre en la mesa de lucha de brazos de Brazos de Pedra", vertical: true },
   brazosSala: { src: "/fotos/brazos-sala.webp", grande: "/fotos/brazos-sala-grande.webp", alt: "Entrenamiento de lucha de brazos en la sala de musculación de 720", vertical: true },
   brazosPolea: { src: "/fotos/brazos-polea.webp", grande: "/fotos/brazos-polea-grande.webp", alt: "Trabajo específico de lucha de brazos con polea", vertical: true },
+  /* Krav Maga (04/12/2026, de Brais). */
+  kravEntrenamiento: { src: "/fotos/krav-maga-entrenamiento.webp", grande: "/fotos/krav-maga-entrenamiento-grande.webp", alt: "Entrenamiento de Krav Maga en el tatami de 720 con casco y guantes", vertical: true },
+  kravClase: { src: "/fotos/krav-maga-clase.webp", grande: "/fotos/krav-maga-clase-grande.webp", alt: "Clase de Krav Maga de KME en 720GYM CLUB", vertical: true },
   /* Fachada (24/11/2026, de Brais). */
   fachada: { src: "/fotos/fachada-720gym.webp", grande: "/fotos/fachada-720gym-grande.webp", alt: "Fachada de 720GYM CLUB en la calle Río Bibei, con el rótulo luminoso y la entrada" },
 } as const;
