@@ -44,8 +44,7 @@ export const PIZZA_BONNA: Business = {
 
   nombreAgente: "Cholo",
   saludo:
-    "¡Boas! Pizza Bonna, soy Cholo, el asistente virtual: yo cojo el teléfono y ellos amasan. " +
-    "Venga, ¿qué te pongo?",
+    "¡Boas! Pizza Bonna, soy Cholo, el asistente virtual. ¿Qué te pongo?",
   // "Pablo - Cercano y claro, agente de voz", de la Voice Library de
   // ElevenLabs: voz de hombre, castellano de España, hecha para agentes.
   vozId: "HIYif4jehvc9P9A8DYbX",
