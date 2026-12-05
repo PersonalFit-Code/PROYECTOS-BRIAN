@@ -1,5 +1,6 @@
 import { MapPin, Clock, Phone, Mail, Bus } from "lucide-react";
 import { claseBoton } from "@/components/ui/Boton";
+import MapaAlPulsar from "@/components/ui/MapaAlPulsar";
 import { negocio, pilates, wa } from "@/data/negocio";
 
 export default function Contacto({ pagina = false }: { pagina?: boolean }) {
@@ -50,21 +51,16 @@ export default function Contacto({ pagina = false }: { pagina?: boolean }) {
         </div>
         <div data-reveal className="lg:col-span-7">
           <div className="relative aspect-[4/5] overflow-hidden bg-suelo sm:aspect-[4/3] lg:aspect-auto lg:h-full lg:min-h-[560px]">
-            <iframe
-              title="Mapa: 720 GYM CLUB en Calle Río Bibei 16, Ourense"
+            <MapaAlPulsar
+              titulo="Mapa: 720 GYM CLUB en Calle Río Bibei 16, Ourense"
               src={negocio.mapaEmbed}
               className="absolute inset-0 h-full w-full grayscale invert-[0.92] hue-rotate-180 contrast-[0.9]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
             />
-            <a
-              href={negocio.comoLlegar}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${claseBoton("blanco")} absolute right-4 bottom-4 left-4 sm:left-auto`}
-            >
-              Cómo llegar
-            </a>
+            <div className="absolute right-4 bottom-4 left-4 sm:left-auto">
+              <a href={negocio.comoLlegar} target="_blank" rel="noopener noreferrer" className={`${claseBoton("blanco")} w-full sm:w-auto`}>
+                Cómo llegar
+              </a>
+            </div>
           </div>
         </div>
       </div>
