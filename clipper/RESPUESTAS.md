@@ -37,3 +37,15 @@
 28. "Ir por Vice City y que un doberman callejero se te pegue sin más… yo ya le he puesto nombre 🐕"
 29. "¿Cuál es el secreto que más os ha flipado hasta ahora? Yo voto por el QR que funciona con el móvil real 📱"
 30. "Jimmy De Santa haciendo cola en tu discoteca es lo más GTA que he visto este año 😂"
+
+## Semana 7 dic 2026
+31. "Los que ya os lo habéis pasado: ¿cuántas horas os ha llevado la historia? Yo voy por 40 y sigo distraído con los secundarios 🕐"
+32. "Truco tonto pero útil: poned el móvil en silencio durante las misiones de sigilo, que las llamadas os delatan 📵"
+33. "Ver los créditos de GTA 6 entero y que no te salte ni un spoiler en TikTok es el verdadero logro de la semana 🏆"
+34. "Cosas que nadie te cuenta: el agua de los Cayos de noche es más bonita que la mitad de los fondos de pantalla que tengo 🌙🌊"
+35. "Rockstar escondiendo coches secretos y yo aparcando el mismo sedán gris desde el día 1 😂🚗"
+36. "¿Soy el único que deja el coche bien aparcado por si acaso? La grúa de Vice City no perdona 🚨"
+37. "Consejo: haced fotos con el móvil del juego en los miradores, que luego da gusto verlas en la galería 📸"
+38. "El NPC que te para por la calle a hablarte de criptos es el más realista del juego, sin discusión 💸"
+39. "Pregunta seria: ¿qué emisora de radio lleváis puesta? Yo no salgo de la de los 80 🎶"
+40. "Pasarse la historia y lo primero que haces es volver a la primera misión para ver cuánto has cambiado. Solo yo? 🥲"
