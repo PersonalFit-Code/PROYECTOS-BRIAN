@@ -112,9 +112,9 @@ export const conceptos: Concepto[] = [
     bloque: {
       titulo: "Un gimnasio pensado para entrenar",
       tarjetas: [
-        { titulo: "Fuerza y musculación", texto: "Racks, tarimas, peso libre y máquinas guiadas para realizar un entrenamiento completo." },
+        { titulo: "Fuerza y musculación", texto: "Racks, tarimas, peso libre y máquinas guiadas para entrenar a tu ritmo. También tienes cuerda de trepa y escalera horizontal para practicar pruebas físicas de oposiciones." },
         { titulo: "Acondicionamiento y movilidad", texto: "Espacio para realizar circuitos, trabajar la resistencia, calentar, mejorar la movilidad y estirar." },
-        { titulo: "Acceso e instalaciones", texto: "Acceso electrónico, vestuarios amplios, duchas y taquillas para que organices tus entrenamientos a tu manera." },
+        { titulo: "Acceso e instalaciones", texto: "Acceso electrónico, vestuarios amplios, duchas y taquillas de uso libre, con opción de taquilla propia, para que organices tus entrenamientos a tu manera." },
       ],
     },
     horarios: {
@@ -125,13 +125,17 @@ export const conceptos: Concepto[] = [
     cuotas: {
       titulo: "Cuota de gimnasio",
       grupos: [{ filas: [["Cuota mensual", "35 €/mes"], ["Entrada de un día", "5 €"]] }],
-      notas: ["Sin permanencia."],
+      notas: [
+        "Sin permanencia.",
+        "Taquillas de uso libre durante tu entrenamiento, sin coste.",
+        "Taquilla propia · 5 €/mes — Si prefieres tener la tuya, reserva una taquilla para todo el mes y deja tu material deportivo y tus artículos de aseo, como el gel o el peine, entre entrenamientos.",
+      ],
     },
     conocer: { boton: "Quiero conocer el gimnasio", mensaje: "Hola, os escribo desde la web de 720 Gym Club. Me gustaría conocer el gimnasio libre. ¿Cuándo podría pasar para que me enseñéis la sala? Gracias." },
     whatsapp: "34672009451",
     enlace: { pregunta: "¿Necesitas ayuda para saber qué hacer en tus entrenamientos?", texto: "Conoce el Programa 720", href: "/programa-720" },
     actividad: "gimnasio",
-    seo: { titulo: "Gimnasio en Ourense con aforo limitado", descripcion: "Gimnasio en Ourense para entrenar a tu ritmo y sin masificación: fuerza, musculación, acondicionamiento y movilidad. Abierto los 365 días, de 08:00 a 22:30." },
+    seo: { titulo: "Gimnasio en Ourense con aforo limitado", descripcion: "Gimnasio en Ourense para entrenar a tu ritmo y sin masificación: fuerza, musculación, acondicionamiento y movilidad, también para preparar las pruebas físicas de oposiciones. Abierto los 365 días, de 08:00 a 22:30." },
   },
   {
     slug: "programa-720",
@@ -487,18 +491,24 @@ export const conceptos: Concepto[] = [
         { titulo: "Competición", lineas: ["Martes · 16:30 – 18:30", "Miércoles y viernes · 16:30 – 20:00"] },
         { titulo: "Escuela de iniciación", lineas: ["Martes y jueves · 18:30 – 19:30"] },
         { titulo: "Acrobacia +12 años", lineas: ["Lunes · 18:30 – 20:00"] },
-        { titulo: "Acrobacia adultos +18", lineas: ["Lunes · 21:00 – 22:00", "Martes · 19:30 – 20:30"] },
+        { titulo: "Acrobacia adultos +16", lineas: ["Lunes · 21:00 – 22:00", "Martes · 19:30 – 20:30"] },
       ],
       mensaje: "Hola, he visto en la web los horarios de Escola Ximnasia Burgas y me gustaría consultar la disponibilidad. ¿Podríais orientarme sobre los grupos que tienen plazas actualmente? Gracias.",
     },
     cuotas: {
-      titulo: "Cuotas de la Escuela de gimnasia",
+      titulo: "Cuotas de gimnasia acrobática",
       grupos: [
-        { titulo: "1 hora por semana", filas: [["Al mes", "15 €"], ["Al trimestre", "45 €"], ["Curso completo · octubre–junio", "135 €"]] },
-        { titulo: "2 horas por semana", filas: [["Al mes", "25 €"], ["Al trimestre", "70 €"], ["Curso completo · octubre–junio", "200 €"]] },
+        { titulo: "Escuela · 1 hora por semana", filas: [["Al mes", "15 €"], ["Al trimestre", "45 €"], ["Curso completo · octubre–junio", "135 €"]] },
+        { titulo: "Escuela · 2 horas por semana", filas: [["Al mes", "25 €"], ["Al trimestre", "70 €"], ["Curso completo · octubre–junio", "200 €"]] },
+        {
+          titulo: "Psicomotricidad · lunes y jueves 17:00 – 18:00",
+          filas: [["1 día · al mes", "25 €"], ["1 día · al trimestre", "75 €"], ["2 días · al mes", "35 €"], ["2 días · al trimestre", "100 €"]],
+          nota: "Grupos de 10 niños.",
+        },
+        { titulo: "Acrobacia +12 años · lunes 18:30 – 20:00", filas: [["Al mes", "30 €"]] },
+        { titulo: "Acrobacia adultos +16 · lunes 21:00 – 22:00 y martes 19:30 – 20:30", filas: [["Al mes", "25 €"]] },
       ],
       notas: [
-        "Las tarifas que aparecen son las de la Escuela de gimnasia. Psicomotricidad y Acroadultos tienen otras cuotas.",
         "Para el resto de cuotas, consúltanos sin compromiso.",
         "Primera clase gratuita.",
       ],
@@ -548,7 +558,7 @@ export const conceptos: Concepto[] = [
     },
     horarios: {
       titulo: "Horarios en 720GYM",
-      grupos: [{ titulo: "Adolescentes y adultos · Todos los niveles", lineas: ["Lunes · 19:30 – 21:00", "Martes · 20:00 – 21:30", "Miércoles · 10:00 – 11:30", "Jueves · 19:30 – 21:00", "Viernes · 10:00 – 11:30"] }],
+      grupos: [{ titulo: "Adolescentes y adultos · Todos los niveles", lineas: ["Lunes · 20:00 – 21:30", "Martes · 20:00 – 21:30", "Miércoles · 10:00 – 11:30", "Jueves · 19:30 – 21:00", "Viernes · 10:00 – 11:30"] }],
       mensaje: "Hola, he visto en la web los horarios del Club Capoeira Andaruê y me gustaría consultar la disponibilidad. ¿Podríais indicarme qué grupos tienen plazas actualmente? Gracias.",
     },
     cuotas: {

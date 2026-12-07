@@ -24,7 +24,7 @@ export default function Instalaciones() {
           </h2>
         </div>
         <p data-reveal className="text-[16px] leading-relaxed text-negro/65 lg:col-span-6 lg:col-start-7">
-          Acceso electrónico, vestuarios amplios, duchas y taquillas para que organices tus entrenamientos a tu manera.
+          Acceso electrónico, vestuarios amplios, duchas y taquillas de uso libre, con opción de taquilla propia, para que organices tus entrenamientos a tu manera.
         </p>
       </div>
       <ul className="no-scrollbar mt-10 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 sm:px-6 lg:container-page lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible">

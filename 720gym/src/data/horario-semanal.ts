@@ -43,8 +43,8 @@ export const sesionesSemana: SesionSemana[] = [
   ...varias([S], [["09:00", "10:30"]], "krav-maga", "Civil · Iniciación"),
   ...varias([S], [["10:30", "12:00"]], "krav-maga", "Operativo"),
   // Capoeira
-  ...varias([L, J], [["19:30", "21:00"]], "capoeira", "Adolescentes y adultos"),
-  ...varias([M], [["20:00", "21:30"]], "capoeira", "Adolescentes y adultos"),
+  ...varias([L, M], [["20:00", "21:30"]], "capoeira", "Adolescentes y adultos"),
+  ...varias([J], [["19:30", "21:00"]], "capoeira", "Adolescentes y adultos"),
   ...varias([X, V], [["10:00", "11:30"]], "capoeira", "Adolescentes y adultos"),
   // Gimnasia acrobática
   ...varias([L, J], [["17:00", "18:00"]], "gimnasia-acrobatica", "Psicomotricidad · 3 a 5 años"),
@@ -52,6 +52,6 @@ export const sesionesSemana: SesionSemana[] = [
   ...varias([X, V], [["16:30", "20:00"]], "gimnasia-acrobatica", "Competición"),
   ...varias([M, J], [["18:30", "19:30"]], "gimnasia-acrobatica", "Escuela de iniciación"),
   ...varias([L], [["18:30", "20:00"]], "gimnasia-acrobatica", "Acrobacia +12 años"),
-  ...varias([L], [["21:00", "22:00"]], "gimnasia-acrobatica", "Adultos +18"),
-  ...varias([M], [["19:30", "20:30"]], "gimnasia-acrobatica", "Adultos +18"),
+  ...varias([L], [["21:00", "22:00"]], "gimnasia-acrobatica", "Adultos +16"),
+  ...varias([M], [["19:30", "20:30"]], "gimnasia-acrobatica", "Adultos +16"),
 ];
