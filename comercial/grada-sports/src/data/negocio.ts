@@ -7,6 +7,13 @@ const TELEFONO_WHATSAPP = "34605220032";
 /** Enlace que abre WhatsApp con el mensaje ya escrito. No envía nada a ningún servidor. */
 export const enlaceWhatsApp = (mensaje: string) => `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
 
+/** Texto único del botón de cada producto (tarjeta y ficha). */
+export const CTA_PRODUCTO = "Consulta precio y disponibilidad";
+
+/** WhatsApp con el nombre y la referencia del producto ya escritos. */
+export const enlaceWhatsAppProducto = (producto: { nombre: string; id: string }) =>
+  enlaceWhatsApp(`Hola, quiero consultar precio y disponibilidad de este producto: ${producto.nombre} (ref. ${producto.id}).`);
+
 export const NEGOCIO = {
   nombre: "Grada Sports",
   lema: "Equipamos tu espacio deportivo en Galicia",

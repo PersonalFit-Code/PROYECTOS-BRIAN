@@ -42,14 +42,20 @@
 
 :root {
   color-scheme: light;
-  /* Franja marina de 32 px + fila blanca de 64 px. */
-  --header-h: 96px;
+  /* Cabecera de las páginas interiores. Móvil: fila del logotipo (56 px) + fila de botones (52 px). */
+  --header-h: 108px;
   /* Cinta fija de la demo, abajo. En móviles estrechos el texto ocupa dos líneas. */
   --cinta-h: 40px;
 }
 @media (min-width: 480px) {
   :root {
     --cinta-h: 28px;
+  }
+}
+/* En pantallas anchas la cabecera es una sola fila. */
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 72px;
   }
 }
 
@@ -158,14 +164,6 @@ dl,
   font-variant-numeric: tabular-nums;
 }
 
-/* Clase que usa el menú curvo para el efecto de pulsar. */
-.pulsable {
-  transition: transform 120ms var(--ease-out-expo);
-}
-.pulsable:active {
-  transform: scale(0.97);
-}
-
 /*
  * Campos de formulario. 16 px de letra (por debajo, Safari en el iPhone hace zoom al enfocar) y
  * 48 px de alto para tocar con el dedo. El borde de error sale con `:user-invalid` (solo después
@@ -195,7 +193,7 @@ dl,
   box-shadow: inset 0 0 0 1px var(--color-error);
 }
 
-/* Entrada de la portada: escalonada con `--i`, sin JS (no retrasa lo primero que se ve). */
+/* Entrada de las cabeceras de servicio: escalonada con `--i`, sin JS (no retrasa lo primero que se ve). */
 @media (prefers-reduced-motion: no-preference) {
   @keyframes hero-in {
     from {
@@ -211,32 +209,100 @@ dl,
     animation: hero-in 0.9s var(--ease-out-expo) both;
     animation-delay: calc(0.1s + var(--i, 0) * 0.09s);
   }
-  @keyframes zoom-lento {
-    from {
-      transform: scale(1.08);
-    }
-    to {
-      transform: scale(1);
-    }
-  }
 }
 
 /*
- * Revelados al entrar en pantalla: el estado oculto vive aquí y solo se arma con
- * `data-reveal-armed` en el <html>, que escribe un script del layout antes del primer pintado.
- * `useReveal` añade `.is-revealed` con un IntersectionObserver.
+ * PORTADA · una pantalla: botones arriba, logotipo en el centro y un panel por botón.
+ * ──────────────────────────────────────────────────────────────────────────────────
+ * Quién decide qué se ve:
+ *  · Sin JavaScript (no hay `data-js` en <html>): todo a la vista, un panel debajo de otro.
+ *  · Con JavaScript, antes de que React arranque: se ve el panel de la dirección (`/#catalogo`)
+ *    gracias a `:target`, o el logotipo si no hay ninguno. Así no hay parpadeo al cargar.
+ *  · Con React en marcha (`data-hidratada`): manda `data-abierto`, que pone PortadaInteractiva.
  */
-@media (prefers-reduced-motion: no-preference) {
-  :root[data-reveal-armed] [data-reveal] {
-    opacity: 0;
-    transform: translate3d(0, var(--reveal-y, 28px), 0);
-    transition:
-      opacity 0.7s var(--ease-out-expo),
-      transform 0.7s var(--ease-out-expo);
-    transition-delay: var(--reveal-delay, 0ms);
+.portada {
+  display: flex;
+  flex-direction: column;
+}
+.portada-centro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+.portada-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 60svh;
+  padding: 1rem;
+  /* El logotipo se mide contra el ancho de esta caja, no contra la ventana. */
+  container-type: inline-size;
+}
+/*
+ * Tamaño del logotipo: llena el ancho de su caja (mide 3,7em de ancho) sin pasarse de alto.
+ * Primero con unidades de ventana, por si el navegador no entiende las de contenedor.
+ */
+.portada-logotipo {
+  font-size: min(25vw, 30svh);
+}
+.portada-lema {
+  font-size: clamp(0.8125rem, 3.4vw, 1.25rem);
+}
+.portada-pista {
+  font-size: 0.875rem;
+}
+@supports (font-size: 1cqi) {
+  .portada-logotipo {
+    font-size: min(26cqi, 30svh);
   }
-  :root[data-reveal-armed] [data-reveal].is-revealed {
-    opacity: 1;
-    transform: none;
+  .portada-lema {
+    font-size: clamp(0.8125rem, 2.1cqi, 1.375rem);
+  }
+  /* Con JavaScript la caja tiene alto fijo: el logotipo se mide también contra él. */
+  html[data-js] .portada-logo {
+    container-type: size;
+  }
+  html[data-js] .portada-logotipo {
+    font-size: min(26cqi, 46cqb);
+  }
+}
+.portada-lema {
+  margin-top: clamp(1rem, 2.5svh, 2rem);
+}
+/* Sin JavaScript no hay nada que cerrar. */
+html:not([data-js]) .portada-cerrar {
+  display: none;
+}
+.portada-panel {
+  scroll-margin-top: 100svh;
+}
+
+html[data-js] .portada {
+  /* Una pantalla justa, menos la cinta de la demo. En pantallas muy bajas no se aplasta. */
+  height: max(calc(100svh - var(--cinta-h)), 33rem);
+}
+html[data-js] .portada-logo {
+  min-height: 0;
+}
+html[data-js] .portada-panel {
+  position: absolute;
+  inset: 0;
+}
+html[data-js] .portada:not([data-hidratada]) .portada-panel:not(:target),
+html[data-js] .portada[data-hidratada] .portada-panel:not([data-abierto]) {
+  display: none;
+}
+html[data-js] .portada:not([data-hidratada]):has(.portada-panel:target) .portada-logo {
+  visibility: hidden;
+}
+
+/* Fila de botones de la cabecera en el móvil: el borde derecho se difumina para que se vea que sigue. */
+@media (max-width: 1023px) {
+  .cabecera-botones {
+    mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
   }
 }

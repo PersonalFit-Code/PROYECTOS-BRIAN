@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { fontVariables } from "./fonts";
-import Header from "@/components/layout/Header";
+import Cabecera from "@/components/layout/Cabecera";
 import Footer from "@/components/layout/Footer";
 import BotonWhatsApp from "@/components/layout/BotonWhatsApp";
 import CintaDemo from "@/components/layout/CintaDemo";
@@ -30,21 +30,14 @@ export const viewport: Viewport = { themeColor: "#0e3b52" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    /* `data-reveal-armed` lo pone el script de abajo antes del primer pintado: de ahí el aviso. */
+    /* `data-js` lo pone el script de abajo antes del primer pintado: de ahí el aviso. */
     <html lang="es" className={fontVariables} suppressHydrationWarning>
       <head>
         {/*
-          Red de seguridad de los revelados: el ocultado solo se arma con este atributo; si en
-          2,6 s nadie monta `useReveal`, se quita y todo se ve sin animación.
+          Avisa al CSS de que hay JavaScript. Sin él, la portada enseña los cuatro paneles uno
+          debajo de otro, para que el contenido se pueda leer igual.
         */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              'try{var r=document.documentElement;r.setAttribute("data-reveal-armed","");' +
-              'window.__asRevealWatchdog=window.setTimeout(function(){r.removeAttribute("data-reveal-armed");' +
-              "delete window.__asRevealWatchdog},2600)}catch(e){}",
-          }}
-        />
+        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.setAttribute("data-js","")' }} />
       </head>
       <body>
         <a
@@ -54,7 +47,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Saltar al contenido
         </a>
         <div id="app-shell">
-          <Header />
+          <Cabecera />
           <main id="main">{children}</main>
           <Footer />
         </div>

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import TarjetaProducto from "./TarjetaProducto";
 import type { Grupo, Producto } from "@/data/catalogo";
+import { useHash } from "@/hooks/useHash";
 import { cn } from "@/lib/utils";
 
 /**
@@ -11,7 +12,13 @@ import { cn } from "@/lib/utils";
  * texto, para que se vea todo lo que abarca el catálogo real.
  */
 export default function Catalogo({ productos, grupos, total }: { productos: Producto[]; grupos: Grupo[]; total: number }) {
-  const [grupo, setGrupo] = useState<string | null>(null);
+  /* Desde la portada se llega con el grupo en la dirección (`#grupo-cardio`): se abre ya filtrado.
+     En cuanto la persona pulsa un filtro, manda lo que ha pulsado. */
+  const hash = useHash();
+  const delEnlace = hash.startsWith("grupo-") ? hash.slice(6) : null;
+  const [elegido, setGrupo] = useState<string | null | undefined>(undefined);
+  const pedido = elegido !== undefined ? elegido : delEnlace;
+  const grupo = pedido && grupos.some((g) => g.slug === pedido && g.enDemo) ? pedido : null;
   const visibles = useMemo(() => (grupo ? productos.filter((p) => p.grupo === grupo) : productos), [productos, grupo]);
   const conProducto = grupos.filter((g) => g.enDemo);
   const sinProducto = grupos.filter((g) => !g.enDemo);

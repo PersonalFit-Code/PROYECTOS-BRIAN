@@ -1,12 +1,18 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import { NEGOCIO } from "@/data/negocio";
 
 /**
  * Botón flotante de WhatsApp, abajo a la derecha y por encima de la cinta de la demo. Es el
  * objetivo de la web: que le pidan presupuesto por ahí. El icono se despliega a texto al pasar el
- * ratón o al enfocarlo con el teclado.
+ * ratón o al enfocarlo con el teclado. En la portada no sale: allí WhatsApp ya está arriba y en cada
+ * panel, y el botón flotante taparía los botones de los paneles.
  */
 export default function BotonWhatsApp() {
+  const pathname = usePathname();
+  if (pathname === "/") return null;
   return (
     <a
       href={NEGOCIO.whatsapp}

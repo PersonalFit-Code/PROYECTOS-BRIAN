@@ -6,7 +6,7 @@ import Boton from "@/components/ui/Boton";
 import Foto from "@/components/ui/Foto";
 import TarjetaProducto from "@/components/tienda/TarjetaProducto";
 import { PRECIO, PRODUCTOS, productoPorSlug, productosDe, seccionPorSlug } from "@/data/catalogo";
-import { NEGOCIO, enlaceWhatsApp } from "@/data/negocio";
+import { CTA_PRODUCTO, NEGOCIO, enlaceWhatsAppProducto } from "@/data/negocio";
 
 export function generateStaticParams() {
   return PRODUCTOS.map((p) => ({ slug: p.slug }));
@@ -25,7 +25,7 @@ export default async function PaginaProducto({ params }: { params: Promise<{ slu
   const deLaSeccion = productosDe(producto.seccion).filter((p) => p.slug !== producto.slug);
   /* Primero los del mismo grupo; si no llegan a cuatro, se completa con el resto de la sección. */
   const relacionados = [...deLaSeccion.filter((p) => p.grupo === producto.grupo), ...deLaSeccion.filter((p) => p.grupo !== producto.grupo)].slice(0, 4);
-  const wa = enlaceWhatsApp(`Hola, quiero pedir presupuesto de este producto: ${producto.nombre} (ref. ${producto.id}).`);
+  const wa = enlaceWhatsAppProducto(producto);
 
   return (
     <>
@@ -60,7 +60,7 @@ export default async function PaginaProducto({ params }: { params: Promise<{ slu
               <p className="mt-1 text-[15px] text-gris">{NEGOCIO.condiciones}. Escríbenos y te pasamos el presupuesto.</p>
               <div className="mt-5 flex flex-col gap-3 sm:flex-row">
                 <Boton href={wa} target="_blank" size="lg" icon={<MessageCircle aria-hidden />}>
-                  Pedir presupuesto por WhatsApp
+                  {CTA_PRODUCTO}
                 </Boton>
               </div>
               <p className="mt-3 text-[14px] text-gris">

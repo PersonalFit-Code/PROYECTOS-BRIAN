@@ -1,9 +1,9 @@
 import Link from "next/link";
-import Logo from "@/components/ui/Logo";
+import Logotipo from "@/components/ui/Logotipo";
 import { NEGOCIO } from "@/data/negocio";
 import { MENU_CATALOGO, MENU_SERVICIOS } from "./navegacion";
 
-/** Pie marino con el logo en blanco, el catálogo, las páginas de servicio y el contacto real. */
+/** Pie marino con el logotipo en blanco, el catálogo, las páginas de servicio y el contacto real. */
 export default function Footer() {
   const legal = ["Aviso legal", "Privacidad", "Cookies"];
   const enlace = "inline-flex min-h-9 items-center text-gris-claro underline-offset-4 hover:text-white hover:underline";
@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="inline-block" aria-label="Grada Sports, inicio">
-            <Logo blanco className="h-12" />
+            <Logotipo compacto className="text-[44px] text-white" />
           </Link>
           <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-gris-claro">{NEGOCIO.presentacion}</p>
         </div>
