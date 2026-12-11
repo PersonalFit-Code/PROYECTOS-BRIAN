@@ -26,7 +26,7 @@ export default function Portada() {
       {/* 1 · Foto a sangre con el titular. Es la única imagen con prioridad alta de la página. */}
       <section className="relative isolate mt-[var(--header-h)] flex min-h-[72svh] items-end overflow-hidden bg-marino text-white sm:min-h-[80svh]">
         {/* En pantallas anchas la foto ocupa la parte derecha, hasta el borde: así no se estira tanto. */}
-        <div className="absolute inset-0 -z-10 overflow-hidden lg:left-[40%]">
+        <div className="absolute inset-0 -z-10 overflow-hidden lg:left-[52%]">
           <Foto imagen={ESCENAS.hero2} alt="" prioridad className="object-[50%_55%] motion-safe:animate-[zoom-lento_12s_var(--ease-out-expo)_both]" />
           <div className="absolute inset-0 bg-gradient-to-t from-marino via-marino/80 to-marino/45 lg:bg-gradient-to-r lg:from-marino lg:via-marino/45 lg:to-marino/10" />
         </div>
@@ -125,7 +125,10 @@ export default function Portada() {
                 rel="noopener noreferrer"
                 className="group flex h-full min-h-48 flex-col justify-between bg-marca-oscuro p-6 text-white transition-colors hover:bg-marino"
               >
-                <span className="subtitular text-[22px]">¿No encuentras lo que buscas?</span>
+                <span>
+                  <span className="subtitular block text-[22px]">¿No encuentras lo que buscas?</span>
+                  <span className="mt-2 block text-[14px] leading-relaxed text-white/85">Aquí solo ves una muestra del catálogo. Dinos qué necesitas y lo miramos.</span>
+                </span>
                 <span className="mt-4 inline-flex items-center gap-2 text-[15px] font-bold">
                   Pregúntanos por WhatsApp <ArrowRight aria-hidden className="size-4 transition-transform group-hover:translate-x-1" />
                 </span>

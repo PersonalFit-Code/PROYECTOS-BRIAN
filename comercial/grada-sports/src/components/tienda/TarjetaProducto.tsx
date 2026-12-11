@@ -17,7 +17,7 @@ export default function TarjetaProducto({ producto, className }: { producto: Pro
       <div className="flex flex-1 flex-col pt-3">
         <p className="text-[12px] font-semibold text-marca-oscuro">{producto.subgrupo}</p>
         <h3 className="mt-0.5 line-clamp-3 text-[15px] leading-snug font-bold text-marino group-hover:underline group-hover:underline-offset-2">{producto.nombre}</h3>
-        <p className="mt-auto pt-2 text-[13px] text-gris">{PRECIO}</p>
+        <p className="mt-1.5 text-[13px] text-gris">{PRECIO}</p>
       </div>
     </Link>
   );

@@ -56,12 +56,7 @@ export default function Footer() {
           <ul className="mt-4 text-[15px]">
             <li>
               <a href={NEGOCIO.whatsapp} target="_blank" rel="noopener noreferrer" className={enlace}>
-                WhatsApp {NEGOCIO.telefono.display}
-              </a>
-            </li>
-            <li>
-              <a href={NEGOCIO.telefono.tel} className={enlace}>
-                Teléfono {NEGOCIO.telefono.display}
+                WhatsApp y teléfono: {NEGOCIO.telefono.display}
               </a>
             </li>
             <li>

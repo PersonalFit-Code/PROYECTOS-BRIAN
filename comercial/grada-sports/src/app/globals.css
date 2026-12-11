@@ -119,14 +119,15 @@ body {
 }
 
 /* Titular: Inter Tight 900, muy junto y con el interlineado apretado. Cuanto más grande es la
-   letra, más se junta: de -0.04em en los pequeños a -0.085em en los de portada. */
+   letra, más se junta: de -0.035em en los pequeños a -0.05em en los de portada. Más junto que eso, con grosor 900,
+   las letras se pisan y cuesta leer palabras largas. */
 @utility titular {
   font-family: var(--font-display);
   font-weight: 900;
-  letter-spacing: clamp(-0.085em, calc(-0.04em - (1em - 1.75rem) * 0.06), -0.04em);
+  letter-spacing: clamp(-0.05em, calc(-0.035em - (1em - 1.75rem) * 0.02), -0.035em);
   /* Al juntar tanto las letras, el espacio entre palabras también se encoge y se pegan: se le
      devuelve aquí para que cada palabra se lea suelta. */
-  word-spacing: 0.16em;
+  word-spacing: 0.06em;
   line-height: 0.98;
   text-wrap: balance;
 }
