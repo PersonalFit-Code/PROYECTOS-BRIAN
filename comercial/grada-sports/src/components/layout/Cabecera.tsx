@@ -32,7 +32,7 @@ export default function Cabecera() {
   const marcado = panelDe(pathname);
 
   return (
-    <header className={cn("fixed inset-x-0 top-0 z-40 bg-white text-marino transition-shadow duration-300", scrolled && "shadow-[0_1px_0_var(--color-linea),0_12px_24px_-20px_rgba(14,59,82,0.35)]")}>
+    <header className={cn("cristal-claro fixed inset-x-0 top-0 z-40 border-b text-marino transition-shadow duration-300", scrolled && "shadow-[0_1px_0_var(--color-linea),0_12px_24px_-20px_rgba(14,59,82,0.35)]")}>
       <div className="container-page flex flex-wrap items-center justify-between gap-x-6 lg:h-[72px] lg:flex-nowrap">
         <Link href="/" className="flex h-14 shrink-0 items-center text-marca lg:h-auto" aria-label="Grada Sports, inicio">
           <Logotipo compacto className="text-[34px] lg:text-[38px]" />
