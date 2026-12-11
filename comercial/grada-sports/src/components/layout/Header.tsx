@@ -26,7 +26,7 @@ export default function Header() {
     ...MENU_CATALOGO.map((m) => ({ heading: m.nombre, href: m.href, active: activo(m.href) })),
   ];
 
-  const enlace = "relative inline-flex h-16 items-center gap-1 text-[14px] font-semibold transition-colors after:absolute after:bottom-[16px] after:left-0 after:h-0.5 after:w-full after:origin-left after:bg-marca after:transition-transform after:duration-300 hover:after:scale-x-100";
+  const enlace = "relative inline-flex h-16 items-center gap-1 text-[13px] font-medium uppercase tracking-[0.06em] transition-colors after:absolute after:bottom-[16px] after:left-0 after:h-0.5 after:w-full after:origin-left after:bg-marca after:transition-transform after:duration-300 hover:after:scale-x-100";
 
   return (
     <header className={cn("fixed inset-x-0 top-0 z-40 bg-white text-marino transition-shadow duration-300", scrolled && "shadow-[0_1px_0_var(--color-linea),0_12px_24px_-20px_rgba(14,59,82,0.35)]")}>
@@ -84,7 +84,7 @@ export default function Header() {
             href={NEGOCIO.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden min-h-11 items-center gap-2 bg-marca-oscuro px-4 text-[14px] font-semibold text-white transition-colors hover:bg-marino sm:inline-flex"
+            className="hidden min-h-11 items-center gap-2 bg-marca-oscuro px-4 text-[13px] font-medium uppercase tracking-[0.06em] text-white transition-colors hover:bg-marino sm:inline-flex"
           >
             <MessageCircle aria-hidden className="size-4" /> Pide presupuesto
           </a>

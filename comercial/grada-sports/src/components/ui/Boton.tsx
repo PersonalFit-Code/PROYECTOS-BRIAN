@@ -44,7 +44,7 @@ export type BotonProps = ButtonProps | AnchorProps;
 /* Rectángulo de esquina recta, sin brillo ni sombra de color. La transición se ACOTA a la lista explícita: pulsar responde en 100 ms, el hover en 320.
    `active:` queda para quien no tenga JS: framer pone el mismo hundido. */
 const base =
-  "group relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-none text-center font-sans font-semibold tracking-[0.01em] leading-snug transition-[color,border-color,opacity] duration-300 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca-oscuro focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:opacity-50 disabled:pointer-events-none " +
+  "group relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-none text-center font-sans font-medium uppercase tracking-[0.06em] leading-snug transition-[color,border-color,opacity] duration-300 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca-oscuro focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:opacity-50 disabled:pointer-events-none " +
   /* Al pasar por encima (o enfocar con teclado) un relleno barre el botón de izquierda a derecha y
      cambia el color: se nota siempre que el cursor está encima. Con movimiento reducido, el cambio de
      color es instantáneo (la regla global deja las transiciones en nada). */

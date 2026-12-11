@@ -1,13 +1,14 @@
-import { Montserrat } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 
-/* Montserrat es la letra que Grada Sports ya usa (cursiva negrita en los titulares). Es variable:
-   un archivo por estilo cubre todos los pesos. next/font la descarga al compilar y la sirve desde
-   la propia web (autoalojada): en el navegador no se pide nada a Google. */
-const montserrat = Montserrat({
+/* Inter Tight en toda la web, con los cuatro grosores que se usan: 400 (texto), 500 (etiquetas,
+   menú y botones), 800 (subtítulos) y 900 (titulares). next/font la descarga de Google Fonts al
+   compilar y la sirve desde la propia web: en el navegador no se pide nada a Google, así que la
+   política de seguridad puede seguir cerrada a `'self'`. */
+const interTight = Inter_Tight({
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  variable: "--font-montserrat",
+  weight: ["400", "500", "800", "900"],
+  variable: "--font-inter-tight",
   display: "swap",
 });
 
-export const fontVariables = montserrat.variable;
+export const fontVariables = interTight.variable;

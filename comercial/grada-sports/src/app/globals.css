@@ -3,7 +3,7 @@
 /*
  * GRADA SPORTS · sistema de diseño de la demo
  * ───────────────────────────────────────────
- * Blanco, azul de marca y marino. Titulares en Montserrat cursiva negrita (como su catálogo),
+ * Blanco, azul de marca y marino. Titulares en Inter Tight 900, muy juntos,
  * botones rectos, fotos a sangre y carruseles de producto sobre gris azulado claro.
  *
  * Contraste (WCAG AA, comprobado):
@@ -26,8 +26,15 @@
   --color-blanco: #ffffff;
   --color-error: #b42318;
 
-  --font-sans: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-montserrat), "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  --font-display: var(--font-inter-tight), "Inter Tight", system-ui, sans-serif;
+  /* Solo hay cuatro grosores cargados (400, 500, 800 y 900): los intermedios de Tailwind se
+     llevan al más cercano para que el navegador no invente una negrita falsa. */
+  --font-weight-medium: 500;
+  --font-weight-semibold: 500;
+  --font-weight-bold: 800;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
 
   --shadow-card: 0 24px 48px -28px rgba(14, 59, 82, 0.28), 0 4px 12px -8px rgba(14, 59, 82, 0.12);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -68,7 +75,8 @@ body {
   background: #ffffff;
   color: var(--color-marino);
   font-family: var(--font-sans);
-  font-weight: 500;
+  font-weight: 400;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
   /* Hueco para que la cinta fija de la demo no tape el final del pie. */
@@ -110,30 +118,43 @@ body {
   }
 }
 
-/* Titular: Montserrat cursiva negrita, como los titulares del catálogo de Grada. */
+/* Titular: Inter Tight 900, muy junto y con el interlineado apretado. Cuanto más grande es la
+   letra, más se junta: de -0.04em en los pequeños a -0.085em en los de portada. */
 @utility titular {
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 800;
-  letter-spacing: -0.015em;
-  line-height: 1.04;
+  font-weight: 900;
+  letter-spacing: clamp(-0.085em, calc(-0.04em - (1em - 1.75rem) * 0.06), -0.04em);
+  /* Al juntar tanto las letras, el espacio entre palabras también se encoge y se pegan: se le
+     devuelve aquí para que cada palabra se lea suelta. */
+  word-spacing: 0.16em;
+  line-height: 0.98;
   text-wrap: balance;
 }
 /* Titular de sección: algo más ligero. */
 @utility subtitular {
   font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  line-height: 1.12;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
 }
 /* Etiqueta pequeña sobre los titulares. */
 @utility etiqueta {
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.06em;
+}
+
+/* Texto corrido: líneas de unos 65 caracteres para que se lea cómodo. */
+main p {
+  max-inline-size: 65ch;
+}
+/* Cifras alineadas en tablas y especificaciones. */
+table,
+dl,
+.cifras {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Clase que usa el menú curvo para el efecto de pulsar. */
