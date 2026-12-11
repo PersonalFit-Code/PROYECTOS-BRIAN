@@ -104,7 +104,7 @@ export default function Portada() {
             El catálogo, por secciones
           </h2>
           <p data-reveal className="mt-3 max-w-2xl text-[16px] leading-relaxed text-gris">
-            {TOTAL_CATALOGO.toLocaleString("es-ES")} productos de primeras marcas. {NEGOCIO.condiciones}.
+            {new Intl.NumberFormat("es-ES", { useGrouping: "always" }).format(TOTAL_CATALOGO)} productos de primeras marcas. {NEGOCIO.condiciones}.
           </p>
           <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 lg:grid-cols-4">
             {SECCIONES.map((s) => (

@@ -8,9 +8,20 @@ import BotonWhatsApp from "@/components/layout/BotonWhatsApp";
 import CintaDemo from "@/components/layout/CintaDemo";
 
 export const metadata: Metadata = {
-  title: { default: "Grada Sports · Equipamiento e instalaciones deportivas en Galicia", template: "%s · Grada Sports" },
+  metadataBase: new URL("https://grada-sports-demo.vercel.app"),
+  title: { default: "Material e instalaciones deportivas en Galicia · Grada Sports", template: "%s · Grada Sports" },
   description:
-    "Grada Sports equipa gimnasios, boxes, clubes, colegios y ayuntamientos en Galicia. Material e instalaciones deportivas con un solo interlocutor. Pide presupuesto por WhatsApp.",
+    "Equipamos gimnasios, boxes, clubes, colegios y ayuntamientos en Galicia. Material y montaje con un solo interlocutor. Pide presupuesto por WhatsApp.",
+  /* Lo que sale al compartir el enlace por WhatsApp: título, descripción e imagen. */
+  openGraph: {
+    type: "website",
+    locale: "es_ES",
+    siteName: "Grada Sports",
+    title: "Material e instalaciones deportivas en Galicia · Grada Sports",
+    description:
+      "Equipamos gimnasios, boxes, clubes, colegios y ayuntamientos en Galicia. Material y montaje con un solo interlocutor.",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Grada Sports" }],
+  },
   /* Es una demo para enseñar: fuera de los buscadores. */
   robots: { index: false, follow: false },
 };

@@ -18,7 +18,7 @@ export default function CasoCarballino() {
         <div className="flex aspect-[16/10] flex-col items-center justify-center gap-3 border-2 border-dashed border-gris bg-hueso p-6 text-center">
           <Camera aria-hidden className="size-8 text-gris" strokeWidth={1.5} />
           <p className="text-[15px] font-bold text-marino">[FOTOS PENDIENTES: caso de O Carballiño]</p>
-          <p className="max-w-sm text-[14px] text-gris">Aquí van las fotos del antes y el después, el nombre del centro y lo que se instaló, cuando Laura lo pase.</p>
+          <p className="max-w-sm text-[14px] text-gris">Aquí van las fotos del antes y el después, el nombre del centro y lo que se instaló, cuando nos las pases.</p>
         </div>
       </div>
     </section>
