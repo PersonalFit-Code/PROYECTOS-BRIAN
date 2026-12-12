@@ -19,15 +19,24 @@ npm run typecheck && npm run lint && npm run build
 
 ## Páginas
 
-- `/` Portada de una sola pantalla: cuatro botones arriba y el logotipo en grande. Cada botón abre
-  su panel ahí mismo (`/#box`, `/#instalaciones`, `/#concellos`, `/#catalogo`). Los nombres de
-  los botones, los textos de los paneles y los mensajes de WhatsApp están en `src/data/paneles.ts`.
+- `/` Portada con poco scroll: una pantalla con el logotipo (animación de entrada la primera vez de
+  la sesión) y cuatro botones de cristal que llevan a cada apartado. Debajo, solo tres bloques:
+  el asistente que presupuesta, el mapa de Galicia y las preguntas frecuentes.
+- `/box`, `/instalaciones`, `/concellos`, `/catalogo` Un mini-sitio por apartado, con su portada y
+  su menú desplegable de subapartados. Serán subdominios. Textos en `src/data/apartados.ts`.
+  `/equipa-tu-box` redirige a `/box`.
 - `/categoria/[slug]` Las 7 secciones del catálogo, con filtro por grupo.
-- `/producto/[slug]` Ficha con descripción, especificaciones y botón de WhatsApp.
-- `/equipa-tu-box` Para quien abre un box o un gimnasio. Con formulario de presupuesto.
-- `/instalaciones` Pádel, pabellones, suelos, porterías y redes. Con el mismo formulario.
+- `/producto/[slug]` Ficha: qué es, medidas, «para quién vale» y botón de WhatsApp.
 
-El formulario no guarda nada. Monta un mensaje y abre WhatsApp con el texto ya escrito.
+El contacto es UN botón flotante de WhatsApp. Ningún formulario envía nada a un servidor: todos
+montan un mensaje y abren WhatsApp. La lista de presupuesto se guarda en el navegador.
+
+## Idiomas
+
+Castellano y gallego con un diccionario en la propia página (`src/i18n/`). Cada texto fijo se pinta
+en los dos idiomas y el CSS enseña el que toca según el `lang` de `<html>`. La elección se guarda en
+el navegador. `?lang=gl` o `?lang=es` en la dirección la fija. Los nombres y las descripciones de
+producto no se traducen. Los títulos de pestaña siguen en castellano.
 
 ## Datos e imágenes
 
@@ -55,9 +64,12 @@ De muestra o pendiente:
 - El caso de O Carballiño es un hueco: `[FOTOS PENDIENTES: caso de O Carballiño]`.
 - El logotipo está redibujado en código con la letra de la web (`src/components/ui/Logotipo.tsx`).
   No es su logo oficial: es una propuesta para la demo.
-- Los textos de los paneles de la portada (box, instalaciones, concellos, catálogo) son una propuesta.
-  Laura los tiene que revisar.
-- Aviso legal, privacidad y cookies: marcados como `[PENDIENTE]` en el pie.
+- Los textos de los apartados, del asistente y de las preguntas frecuentes son una propuesta, en
+  castellano y en gallego. Laura los tiene que revisar.
+- Lo que falta por preguntar a Laura sale en la web como `[DATO PENDIENTE]` (lista en `NOTAS.md`).
+- «Para quién vale» y la lista de la calculadora salen de una regla por categoría
+  (`src/lib/ficha.ts`, `src/data/asistente.ts`). Son orientativas.
+- Aviso legal, privacidad y cookies: marcados como `[DATO PENDIENTE]` en el pie.
 - Las fotos de ambiente miden unos 700 px. En pantallas grandes se ven algo blandas:
   hacen falta fotos propias más grandes.
 - No hay opiniones ni cifras: no se inventa ninguna.

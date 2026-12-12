@@ -20,10 +20,10 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import type { IconoNecesidad, PanelId } from "@/data/paneles";
+import type { ApartadoId, IconoNecesidad } from "@/data/apartados";
 
-/** Icono de cada botón de arriba. */
-export const ICONO_PANEL: Record<PanelId, LucideIcon> = {
+/** Icono de cada apartado (botones de la portada y menú). */
+export const ICONO_APARTADO: Record<ApartadoId, LucideIcon> = {
   box: Dumbbell,
   instalaciones: Wrench,
   concellos: Landmark,

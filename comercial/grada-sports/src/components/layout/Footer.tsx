@@ -1,29 +1,48 @@
 import Link from "next/link";
+import { EnlaceWA } from "@/components/ui/EnlaceWA";
 import Logotipo from "@/components/ui/Logotipo";
-import { NEGOCIO } from "@/data/negocio";
-import { MENU_CATALOGO, MENU_SERVICIOS } from "./navegacion";
+import { APARTADOS } from "@/data/apartados";
+import { SECCIONES } from "@/data/catalogo";
+import { NEGOCIO, PENDIENTE } from "@/data/negocio";
+import T, { bi } from "@/i18n/T";
 
-/** Pie marino con el logotipo en blanco, el catálogo, las páginas de servicio y el contacto real. */
+const TXT = {
+  catalogo: bi("Catálogo", "Catálogo"),
+  apartados: bi("Apartados", "Apartados"),
+  legal: bi("Legal", "Legal"),
+  contacto: bi("Contacto", "Contacto"),
+  wa: bi("WhatsApp y teléfono", "WhatsApp e teléfono"),
+  pie: bi(
+    "© 2026 Grada Sports · Demo de diseño preparada por neuro·node. Fotos y textos de producto del catálogo de Grada Sports.",
+    "© 2026 Grada Sports · Demo de deseño preparada por neuro·node. Fotos e textos de produto do catálogo de Grada Sports.",
+  ),
+};
+const LEGAL = [bi("Aviso legal", "Aviso legal"), bi("Privacidad", "Privacidade"), bi("Cookies", "Cookies")];
+
+/** Pie marino con el logotipo en blanco, el catálogo, los cuatro apartados y el contacto real. */
 export default function Footer() {
-  const legal = ["Aviso legal", "Privacidad", "Cookies"];
-  const enlace = "inline-flex min-h-9 items-center text-gris-claro underline-offset-4 hover:text-white hover:underline";
+  const enlace = "inline-flex min-h-11 items-center text-gris-claro underline-offset-4 hover:text-white hover:underline focus-visible:outline-white";
   return (
     <footer className="bg-marino text-white">
-      <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <Link href="/" className="inline-block" aria-label="Grada Sports, inicio">
+          <Link href="/" className="inline-block focus-visible:outline-white" aria-label="Grada Sports, inicio">
             <Logotipo compacto className="text-[44px] text-white" />
           </Link>
-          <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-gris-claro">{NEGOCIO.presentacion}</p>
+          <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-gris-claro">
+            <T t={NEGOCIO.presentacion} />
+          </p>
         </div>
 
         <div>
-          <h2 className="etiqueta text-white">Catálogo</h2>
-          <ul className="mt-4 text-[15px]">
-            {MENU_CATALOGO.map((m) => (
-              <li key={m.href}>
-                <Link href={m.href} className={enlace}>
-                  {m.nombre}
+          <h2 className="etiqueta text-white">
+            <T t={TXT.catalogo} />
+          </h2>
+          <ul className="mt-3 text-[15px]">
+            {SECCIONES.map((s) => (
+              <li key={s.slug}>
+                <Link href={`/categoria/${s.slug}`} className={enlace}>
+                  {s.nombre}
                 </Link>
               </li>
             ))}
@@ -31,33 +50,39 @@ export default function Footer() {
         </div>
 
         <div>
-          <h2 className="etiqueta text-white">Proyectos</h2>
-          <ul className="mt-4 text-[15px]">
-            {MENU_SERVICIOS.map((m) => (
-              <li key={m.href}>
-                <Link href={m.href} className={enlace}>
-                  {m.nombre}
+          <h2 className="etiqueta text-white">
+            <T t={TXT.apartados} />
+          </h2>
+          <ul className="mt-3 text-[15px]">
+            {APARTADOS.map((a) => (
+              <li key={a.id}>
+                <Link href={a.ruta} className={enlace}>
+                  <T t={a.nombre} />
                 </Link>
               </li>
             ))}
           </ul>
-          <h2 className="etiqueta mt-8 text-white">Legal</h2>
-          <ul className="mt-4 space-y-2 text-[15px] text-gris-claro">
-            {legal.map((l) => (
-              <li key={l}>
-                {l} <span className="text-[13px]">[PENDIENTE]</span>
+          <h2 className="etiqueta mt-6 text-white">
+            <T t={TXT.legal} />
+          </h2>
+          <ul className="mt-3 space-y-2 text-[15px] text-gris-claro">
+            {LEGAL.map((l) => (
+              <li key={l.es}>
+                <T t={l} /> <span className="text-[13px]">{PENDIENTE}</span>
               </li>
             ))}
           </ul>
         </div>
 
         <div>
-          <h2 className="etiqueta text-white">Contacto</h2>
-          <ul className="mt-4 text-[15px]">
+          <h2 className="etiqueta text-white">
+            <T t={TXT.contacto} />
+          </h2>
+          <ul className="mt-3 text-[15px]">
             <li>
-              <a href={NEGOCIO.whatsapp} target="_blank" rel="noopener noreferrer" className={enlace}>
-                WhatsApp y teléfono: {NEGOCIO.telefono.display}
-              </a>
+              <EnlaceWA mensaje={NEGOCIO.mensajeGeneral} className={enlace}>
+                <T t={TXT.wa} />: {NEGOCIO.telefono.display}
+              </EnlaceWA>
             </li>
             <li>
               <a href={`mailto:${NEGOCIO.email}`} className={enlace}>
@@ -65,11 +90,15 @@ export default function Footer() {
               </a>
             </li>
           </ul>
-          <p className="mt-4 text-[14px] leading-relaxed text-gris-claro">{NEGOCIO.condiciones}.</p>
+          <p className="mt-4 text-[14px] leading-relaxed text-gris-claro">
+            <T t={NEGOCIO.condiciones} />.
+          </p>
         </div>
       </div>
       <div className="border-t border-white/15">
-        <p className="container-page py-5 text-[13px] text-gris-claro">© 2026 Grada Sports · Demo de diseño preparada por neuro·node. Fotos y textos de producto del catálogo de Grada Sports.</p>
+        <p className="container-page py-5 text-[13px] text-gris-claro">
+          <T t={TXT.pie} />
+        </p>
       </div>
     </footer>
   );

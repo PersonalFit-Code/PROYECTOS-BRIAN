@@ -38,6 +38,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  /* La dirección antigua del apartado de boxes. Temporal (307): los apartados pasarán a subdominios. */
+  async redirects() {
+    return [{ source: "/equipa-tu-box", destination: "/box", permanent: false }];
+  },
 };
 
 export default nextConfig;

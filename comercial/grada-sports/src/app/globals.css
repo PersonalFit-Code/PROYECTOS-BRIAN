@@ -42,8 +42,8 @@
 
 :root {
   color-scheme: light;
-  /* Cabecera de las páginas interiores. Móvil: fila del logotipo (56 px) + fila de botones (52 px). */
-  --header-h: 108px;
+  /* Cabecera de las páginas interiores: una sola fila. */
+  --header-h: 60px;
   /* Cinta fija de la demo, abajo. En móviles estrechos el texto ocupa dos líneas. */
   --cinta-h: 40px;
 }
@@ -52,7 +52,6 @@
     --cinta-h: 28px;
   }
 }
-/* En pantallas anchas la cabecera es una sola fila. */
 @media (min-width: 1024px) {
   :root {
     --header-h: 72px;
@@ -212,24 +211,23 @@ dl,
 }
 
 /*
- * PORTADA · una pantalla: botones arriba, logotipo en el centro y un panel por botón.
- * ──────────────────────────────────────────────────────────────────────────────────
- * Quién decide qué se ve:
- *  · Sin JavaScript (no hay `data-js` en <html>): todo a la vista, un panel debajo de otro.
- *  · Con JavaScript, antes de que React arranque: se ve el panel de la dirección (`/#catalogo`)
- *    gracias a `:target`, o el logotipo si no hay ninguno. Así no hay parpadeo al cargar.
- *  · Con React en marcha (`data-hidratada`): manda `data-abierto`, que pone PortadaInteractiva.
+ * IDIOMAS · cada texto fijo va dos veces en el HTML (componente <T>); aquí se esconde el idioma
+ * que no toca según el `lang` de <html>. `display: none` lo quita también del lector de pantalla.
+ */
+html[lang="gl"] [data-i="es"],
+html:not([lang="gl"]) [data-i="gl"] {
+  display: none;
+}
+
+/*
+ * PORTADA · una pantalla: botones de cristal arriba y el logotipo en grande en el centro.
+ * Debajo van los tres bloques (asistente, mapa y preguntas), ya con fondo liso.
  */
 .portada {
   display: flex;
   flex-direction: column;
-}
-.portada-centro {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
+  /* Una pantalla justa, menos la cinta de la demo. En pantallas muy bajas no se aplasta. */
+  min-height: max(calc(100svh - var(--cinta-h)), 33rem);
 }
 .portada-logo {
   display: flex;
@@ -237,8 +235,7 @@ dl,
   align-items: center;
   justify-content: center;
   flex: 1;
-  min-height: 60svh;
-  padding: 1rem;
+  padding: 1rem 1rem 2rem;
   /* El logotipo se mide contra el ancho de esta caja, no contra la ventana. */
   container-type: inline-size;
 }
@@ -251,9 +248,7 @@ dl,
 }
 .portada-lema {
   font-size: clamp(0.8125rem, 3.4vw, 1.25rem);
-}
-.portada-pista {
-  font-size: 0.875rem;
+  margin-top: clamp(1rem, 2.5svh, 2rem);
 }
 @supports (font-size: 1cqi) {
   .portada-logotipo {
@@ -262,61 +257,209 @@ dl,
   .portada-lema {
     font-size: clamp(0.8125rem, 2.1cqi, 1.375rem);
   }
-  /* Con JavaScript la caja tiene alto fijo: el logotipo se mide también contra él. */
-  html[data-js] .portada-logo {
-    container-type: size;
-  }
-  html[data-js] .portada-logotipo {
-    font-size: min(26cqi, 46cqb);
-  }
-}
-.portada-lema {
-  margin-top: clamp(1rem, 2.5svh, 2rem);
-}
-/* Sin JavaScript no hay nada que cerrar. */
-html:not([data-js]) .portada-cerrar {
-  display: none;
-}
-.portada-panel {
-  scroll-margin-top: 100svh;
 }
 
-html[data-js] .portada {
-  /* Una pantalla justa, menos la cinta de la demo. En pantallas muy bajas no se aplasta. */
-  height: max(calc(100svh - var(--cinta-h)), 33rem);
+/*
+ * ANIMACIÓN DE ENTRADA DEL LOGOTIPO · unos 2 segundos, solo la primera vez de la sesión.
+ * Corre mientras <html> lleva `data-intro` (lo pone un script de la cabecera y lo quita
+ * IntroLogo.tsx al acabar o al saltarla). Los arcos se dibujan, las letras suben y, al final,
+ * aparecen los botones y el lema. Con «reducir movimiento» el script no pone `data-intro` y,
+ * por si acaso, estas reglas tampoco existen.
+ */
+.logo-letra {
+  display: inline-block;
 }
-html[data-js] .portada-logo {
-  min-height: 0;
-}
-html[data-js] .portada-panel {
-  position: absolute;
-  inset: 0;
-}
-html[data-js] .portada:not([data-hidratada]) .portada-panel:not(:target),
-html[data-js] .portada[data-hidratada] .portada-panel:not([data-abierto]) {
+.intro-saltar {
   display: none;
 }
-html[data-js] .portada:not([data-hidratada]):has(.portada-panel:target) .portada-logo {
-  visibility: hidden;
-}
-
-/* Fila de botones de la cabecera en el móvil: el borde derecho se difumina para que se vea que sigue. */
-@media (max-width: 1023px) {
-  .cabecera-botones {
-    mask-image: linear-gradient(to right, #000 calc(100% - 3rem), transparent);
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes logo-arco {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes logo-sube {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.45em, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes logo-aparece {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  html[data-intro] .logo-intro path {
+    stroke-dasharray: 1;
+    animation: logo-arco 0.9s var(--ease-out-expo) both;
+    animation-delay: calc(0.1s + var(--i, 0) * 0.13s);
+  }
+  html[data-intro] .logo-intro .logo-letra {
+    animation: logo-sube 0.7s var(--ease-out-expo) both;
+    animation-delay: calc(0.45s + var(--i, 0) * 0.08s);
+  }
+  html[data-intro] .logo-intro .logo-sports > span {
+    animation: logo-aparece 0.45s ease-out both;
+    animation-delay: calc(1.05s + var(--i, 0) * 0.05s);
+  }
+  html[data-intro] .intro-despues {
+    animation: logo-aparece 0.5s ease-out both;
+    animation-delay: 1.6s;
+  }
+  html[data-intro] .intro-saltar {
+    display: inline-flex;
   }
 }
 
 /*
- * CRISTAL · solo en los controles que flotan sobre algo (botones de la portada, cabecera, pie del
- * panel, botón de WhatsApp). El contenido (tarjetas, textos) sigue con fondo liso para leerse bien.
+ * PORTADA DE CADA APARTADO · misma idea que la portada: foto desenfocada con velo marino y los
+ * controles en cristal. Baja, para que el contenido asome sin hacer scroll.
+ */
+.portada-apartado {
+  padding-top: var(--header-h);
+}
+/* Aquí el texto va directamente sobre la foto: el velo es más denso que en la portada para que
+   el titular, la etiqueta y los botones de cristal pasen el contraste AA (medido: 4,5:1 o más). */
+.portada-apartado .portada-fondo::after {
+  background: linear-gradient(90deg, rgb(10 44 62 / 0.93), rgb(10 44 62 / 0.84));
+}
+
+/* MENÚ DESPLEGABLE del apartado: popover nativo, colgado bajo la cabecera a la derecha. */
+.menu-apartado {
+  position: fixed;
+  inset: auto;
+  inset-block-start: calc(var(--header-h) + 0.375rem);
+  inset-inline-end: max(1rem, calc((100vw - 90rem) / 2 + 2.5rem));
+  inline-size: min(22rem, calc(100vw - 2rem));
+  max-block-size: calc(100dvh - var(--header-h) - var(--cinta-h) - 1.5rem);
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-linea);
+  background: #fff;
+  color: var(--color-marino);
+  padding: 0.5rem;
+  box-shadow: var(--shadow-card);
+}
+.menu-apartado [aria-current="page"] {
+  box-shadow: inset 3px 0 0 var(--color-marca-oscuro);
+  background: var(--color-niebla);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-apartado {
+    opacity: 0;
+    translate: 0 -6px;
+    transition:
+      opacity 0.18s ease-out,
+      translate 0.18s ease-out,
+      display 0.18s,
+      overlay 0.18s;
+    transition-behavior: allow-discrete;
+  }
+  .menu-apartado:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .menu-apartado:popover-open {
+      opacity: 0;
+      translate: 0 -6px;
+    }
+  }
+}
+
+/* VENTANA de la lista de presupuesto: <dialog> modal. En el móvil sube desde abajo. */
+.ventana {
+  inline-size: min(34rem, 100vw);
+  max-inline-size: 100vw;
+  max-block-size: min(40rem, calc(100dvh - 2rem));
+  margin: auto;
+  border: 1px solid var(--color-linea);
+  padding: 0;
+  background: #fff;
+  color: var(--color-marino);
+  box-shadow: var(--shadow-card);
+  overscroll-behavior: contain;
+}
+.ventana::backdrop {
+  background: rgb(10 44 62 / 0.6);
+}
+@media (max-width: 639px) {
+  .ventana {
+    margin-block-end: 0;
+    border-inline: 0;
+    border-block-end: 0;
+    max-block-size: 88dvh;
+  }
+}
+/* Con la ventana abierta la página de debajo no se mueve. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* PREGUNTAS FRECUENTES: <details> nativo; solo se dibuja la flecha. */
+.faq summary {
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq[open] .faq-flecha {
+  rotate: 180deg;
+}
+.faq[open] summary {
+  color: var(--color-marca-oscuro);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .faq-flecha {
+    transition: rotate 0.2s ease-out;
+  }
+}
+
+/* MAPA DE GALICIA: las cuatro provincias. La elegida se rellena con el azul de la marca. */
+.mapa-galicia path {
+  fill: var(--color-acero);
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  cursor: pointer;
+  transition: fill 0.2s;
+}
+.mapa-galicia path:hover {
+  fill: var(--color-cielo);
+}
+.mapa-galicia path[data-elegida] {
+  fill: var(--color-marca-oscuro);
+}
+.mapa-punto {
+  fill: #fff;
+  stroke: var(--color-marino);
+  stroke-width: 3;
+  pointer-events: none;
+}
+
+/*
+ * CRISTAL · solo en los controles que flotan sobre algo (botones de las portadas, cabecera,
+ * selector de idioma, botón de WhatsApp). El contenido (tarjetas, textos) sigue con fondo liso para leerse bien.
  * Si el navegador no desenfoca, o la persona pide menos transparencia, sale un fondo casi liso.
  */
-.portada {
+.portada,
+.portada-apartado {
   position: relative;
   isolation: isolate;
   overflow: clip;
   background: var(--color-marino-hondo);
+  color: #fff;
 }
 .portada-fondo {
   position: absolute;
@@ -337,17 +480,18 @@ html[data-js] .portada:not([data-hidratada]):has(.portada-panel:target) .portada
   inset: 0;
   background: linear-gradient(180deg, rgb(10 44 62 / 0.82), rgb(14 59 82 / 0.66) 45%, rgb(10 44 62 / 0.8));
 }
-.portada a:focus-visible,
-.portada-boton:focus-visible {
+/* Sobre la foto el foco es blanco: el azul no se vería. */
+.portada :focus-visible,
+.portada-apartado :focus-visible {
   outline-color: #fff;
 }
-.portada-hoja a:focus-visible {
+/* La ventana de la lista se abre desde la portada pero es blanca: ahí el foco vuelve a ser azul. */
+.ventana :focus-visible {
   outline-color: var(--color-marca-oscuro);
 }
 
 /* Cristal oscuro: sobre la foto. Texto blanco. */
-.cristal,
-.cristal-activo {
+.cristal {
   border: 1px solid rgb(255 255 255 / 0.42);
   border-radius: 14px;
   -webkit-backdrop-filter: blur(18px) saturate(1.7);
@@ -357,17 +501,17 @@ html[data-js] .portada:not([data-hidratada]):has(.portada-panel:target) .portada
     inset 0 -1px 0 rgb(0 0 0 / 0.14),
     0 10px 28px -14px rgb(0 0 0 / 0.55);
 }
+/* Debajo del brillo va un velo marino: asegura el contraste del texto blanco aunque la foto sea clara. */
 .cristal {
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.08));
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.07)),
+    rgb(10 44 62 / 0.38);
   color: #fff;
 }
 .cristal:hover {
-  background: linear-gradient(160deg, rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.16));
-}
-/* El elegido pasa a blanco casi liso, como el segmento activo de un selector. */
-.cristal-activo {
-  background: rgb(255 255 255 / 0.92);
-  color: var(--color-marino);
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.14)),
+    rgb(10 44 62 / 0.38);
 }
 
 /* Cristal claro: sobre contenido que pasa por debajo. Texto marino. */
@@ -376,12 +520,6 @@ html[data-js] .portada:not([data-hidratada]):has(.portada-panel:target) .portada
   background: rgb(255 255 255 / 0.74);
   -webkit-backdrop-filter: blur(20px) saturate(1.8);
   backdrop-filter: blur(20px) saturate(1.8);
-}
-/* La hoja del panel: casi lisa, deja pasar un poco de la foto. */
-.portada-hoja {
-  background: rgb(244 247 249 / 0.95);
-  -webkit-backdrop-filter: blur(28px);
-  backdrop-filter: blur(28px);
 }
 /* Cristal con el azul de la marca: el botón flotante de WhatsApp. */
 .cristal-marca {
@@ -400,12 +538,10 @@ html[data-js] .portada:not([data-hidratada]):has(.portada-panel:target) .portada
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .cristal { background: rgb(14 59 82 / 0.78); }
   .cristal-claro { background: rgb(255 255 255 / 0.97); }
-  .portada-hoja { background: var(--color-hueso); }
   .cristal-marca { background: var(--color-marca-oscuro); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .cristal { background: rgb(14 59 82 / 0.9); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .cristal-claro { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .portada-hoja { background: var(--color-hueso); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .cristal-marca { background: var(--color-marca-oscuro); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }

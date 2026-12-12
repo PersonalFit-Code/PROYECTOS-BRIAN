@@ -6,6 +6,7 @@ import Cabecera from "@/components/layout/Cabecera";
 import Footer from "@/components/layout/Footer";
 import BotonWhatsApp from "@/components/layout/BotonWhatsApp";
 import CintaDemo from "@/components/layout/CintaDemo";
+import T, { bi } from "@/i18n/T";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://grada-sports-demo.vercel.app"),
@@ -28,23 +29,27 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#0e3b52" };
 
+/*
+ * Dos cosas que tienen que estar decididas ANTES del primer pintado, para que nada parpadee:
+ *  · Idioma: el de `?lang=gl` (o `es`) si viene en la dirección; si no, el guardado. Cambia `lang`.
+ *  · `data-intro`: enciende la animación del logotipo, solo en la portada, solo la primera vez de la
+ *    sesión y nunca con «reducir movimiento».
+ */
+const ANTES_DE_PINTAR = `(function(){var d=document.documentElement;try{var q=new URLSearchParams(location.search).get("lang");var v=q==="gl"||q==="es";if(v)localStorage.setItem("grada:idioma",q);var i=v?q:localStorage.getItem("grada:idioma");if(i==="gl")d.lang="gl";if(location.pathname==="/"&&!sessionStorage.getItem("grada:intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.setAttribute("data-intro","")}catch(e){}})()`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    /* `data-js` lo pone el script de abajo antes del primer pintado: de ahí el aviso. */
+    /* `lang` y `data-intro` los toca el script de abajo antes de que React arranque: de ahí el aviso. */
     <html lang="es" className={fontVariables} suppressHydrationWarning>
       <head>
-        {/*
-          Avisa al CSS de que hay JavaScript. Sin él, la portada enseña los cuatro paneles uno
-          debajo de otro, para que el contenido se pueda leer igual.
-        */}
-        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.setAttribute("data-js","")' }} />
+        <script dangerouslySetInnerHTML={{ __html: ANTES_DE_PINTAR }} />
       </head>
       <body>
         <a
           href="#main"
           className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:top-3 focus-visible:left-3 focus-visible:z-[100] focus-visible:bg-marino focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-semibold focus-visible:text-white"
         >
-          Saltar al contenido
+          <T t={bi("Saltar al contenido", "Saltar ao contido")} />
         </a>
         <div id="app-shell">
           <Cabecera />

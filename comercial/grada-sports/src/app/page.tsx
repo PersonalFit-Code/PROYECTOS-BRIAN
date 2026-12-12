@@ -1,45 +1,129 @@
-import { createElement } from "react";
-import CasoCarballino from "@/components/bloques/CasoCarballino";
-import { CuerpoCatalogo, CuerpoNecesidades } from "@/components/portada/ContenidoPanel";
-import { ICONO_PANEL } from "@/components/portada/iconos";
-import PortadaInteractiva, { type PanelPortada } from "@/components/portada/PortadaInteractiva";
+import Link from "next/link";
+import { ArrowDown, ChevronDown } from "lucide-react";
+import { ICONO_APARTADO } from "@/components/apartado/iconos";
+import Asistente from "@/components/asistente/Asistente";
+import IntroLogo from "@/components/inicio/IntroLogo";
+import MapaGalicia from "@/components/inicio/MapaGalicia";
+import SelectorIdioma from "@/components/layout/SelectorIdioma";
+import ListaPresupuesto from "@/components/tienda/ListaPresupuesto";
 import Logotipo from "@/components/ui/Logotipo";
-import { PRODUCTOS, productosDe, type Producto } from "@/data/catalogo";
-import { enlaceWhatsApp } from "@/data/negocio";
-import { PANELES, type PanelId } from "@/data/paneles";
+import { APARTADOS } from "@/data/apartados";
+import { FAQ } from "@/data/faq";
+import { NEGOCIO } from "@/data/negocio";
+import T, { bi } from "@/i18n/T";
 
-/** Productos de muestra de cada panel. Salen del catálogo real: aquí solo se elige cuáles. */
-const MUESTRA: Record<PanelId, Producto[]> = {
-  box: PRODUCTOS.filter((p) => p.box).slice(0, 4),
-  instalaciones: productosDe("instalaciones").slice(0, 4),
-  concellos: [productosDe("instalaciones")[8], productosDe("entrenamiento")[0], productosDe("gimnasia")[2], productosDe("psicomotricidad")[2]].filter((p): p is Producto => Boolean(p)),
-  catalogo: [],
+const TXT = {
+  apartados: bi("Apartados", "Apartados"),
+  bajar: bi("Pide presupuesto aquí abajo", "Pide orzamento aquí abaixo"),
+  asistenteEtiqueta: bi("Presupuesto en dos minutos", "Orzamento en dous minutos"),
+  asistenteTitulo: bi("Dinos qué necesitas", "Dinos que precisas"),
+  faqEtiqueta: bi("Antes de escribirnos", "Antes de escribirnos"),
+  faqTitulo: bi("Preguntas frecuentes", "Preguntas frecuentes"),
 };
 
 /**
- * Portada: UNA pantalla. Arriba, cuatro botones; en el centro, el logotipo en grande. Cada botón
- * abre su panel ahí mismo (qué necesita un box, una instalación, un concello… y cómo consultarlo).
- * Debajo solo quedan el caso de O Carballiño y el pie.
- *
- * Los textos de los botones y de los paneles están en `src/data/paneles.ts`.
+ * PORTADA · poco scroll.
+ *  1. Una pantalla: foto de fondo, cuatro botones de cristal (cada uno lleva a la página de su
+ *     apartado) y el logotipo en grande, con su animación de entrada la primera vez de la sesión.
+ *  2. Debajo, SOLO tres bloques compactos: el asistente que presupuesta, el mapa de Galicia y las
+ *     preguntas frecuentes. Nada más.
+ * Sin teléfono ni WhatsApp arriba: el contacto es el botón flotante (layout.tsx).
  */
 export default function Portada() {
-  const paneles: PanelPortada[] = PANELES.map((panel) => ({
-    id: panel.id,
-    boton: panel.boton,
-    icono: createElement(ICONO_PANEL[panel.id], { "aria-hidden": true, strokeWidth: 1.75 }),
-    etiqueta: panel.etiqueta,
-    titulo: panel.titulo,
-    cuerpo: panel.id === "catalogo" ? <CuerpoCatalogo /> : <CuerpoNecesidades panel={panel} productos={MUESTRA[panel.id]} />,
-    cta: { texto: panel.cta.texto, href: enlaceWhatsApp(panel.cta.mensaje) },
-    secundario: panel.secundario,
-  }));
-
   return (
     <>
-      <PortadaInteractiva paneles={paneles} logotipo={<Logotipo className="portada-logotipo" />} lema="Material e instalaciones deportivas en Galicia" />
-      <div className="border-t border-linea bg-niebla">
-        <CasoCarballino compacto />
+      <section className="portada" aria-label="Grada Sports">
+        {/* Foto de fondo, desenfocada y con velo marino: es lo que se ve a través del cristal. */}
+        <div className="portada-fondo" aria-hidden>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/escenas/hero1.webp" alt="" width={800} height={800} fetchPriority="high" decoding="async" />
+        </div>
+
+        <div className="intro-despues container-page pt-2 pb-2 lg:pt-4">
+          <div className="flex items-center justify-end gap-2">
+            <ListaPresupuesto sobreFoto />
+            <SelectorIdioma sobreFoto />
+          </div>
+          <nav aria-label="Apartados" className="mt-2">
+            <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+              {APARTADOS.map((a) => {
+                const Icono = ICONO_APARTADO[a.id];
+                return (
+                  <li key={a.id}>
+                    <Link
+                      href={a.ruta}
+                      className="cristal flex min-h-14 items-center justify-center gap-2 px-2 text-center text-[13px] leading-tight font-medium tracking-[0.06em] uppercase transition-colors duration-200 sm:text-[14px] lg:min-h-16 lg:gap-2.5"
+                    >
+                      <Icono aria-hidden className="size-5 shrink-0 text-cielo" strokeWidth={1.75} />
+                      <T t={a.nombre} />
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
+
+        <div className="portada-logo">
+          <h1 className="flex flex-col items-center text-center text-white">
+            <Logotipo animado className="portada-logotipo" />
+            <span className="sr-only">Grada Sports: </span>
+            <span className="intro-despues portada-lema block font-medium tracking-[0.06em] text-white uppercase">
+              <T t={NEGOCIO.lema} />
+            </span>
+          </h1>
+          <a href="#presupuesto" className="intro-despues mt-5 inline-flex min-h-11 items-center gap-2 text-[14px] font-medium tracking-[0.06em] text-white uppercase underline-offset-4 hover:underline">
+            <T t={TXT.bajar} /> <ArrowDown aria-hidden className="size-4" />
+          </a>
+        </div>
+        <IntroLogo />
+      </section>
+
+      {/* Los tres bloques. Fondo liso: el cristal se queda en los controles de arriba. */}
+      <div className="bg-hueso">
+        <div id="presupuesto" className="container-page grid scroll-mt-2 gap-4 py-8 sm:py-10 lg:grid-cols-[1.35fr_1fr] lg:gap-x-5">
+          <header className="lg:col-span-2">
+            <p className="etiqueta text-marca-oscuro">
+              <T t={TXT.asistenteEtiqueta} />
+            </p>
+            <h2 id="asistente-titulo" className="titular mt-2 text-[clamp(1.75rem,3.4vw,2.5rem)]">
+              <T t={TXT.asistenteTitulo} />
+            </h2>
+          </header>
+
+          <section aria-labelledby="asistente-titulo">
+            <Asistente />
+          </section>
+
+          <section id="mapa" aria-label="Galicia" className="scroll-mt-4">
+            <MapaGalicia />
+          </section>
+
+          <section id="faq" aria-labelledby="faq-titulo" className="scroll-mt-4 lg:col-span-2 lg:mt-4">
+            <p className="etiqueta text-marca-oscuro">
+              <T t={TXT.faqEtiqueta} />
+            </p>
+            <h2 id="faq-titulo" className="titular mt-2 text-[clamp(1.75rem,3.4vw,2.5rem)]">
+              <T t={TXT.faqTitulo} />
+            </h2>
+            {/* `name` compartido: el navegador deja abierta solo una respuesta a la vez, sin JavaScript. */}
+            <div className="mt-4 grid items-start gap-2 lg:grid-cols-2">
+              {FAQ.map((f) => (
+                <details key={f.pregunta.es} name="faq" className="faq border border-linea bg-white">
+                  <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-[16px] font-extrabold text-marino">
+                    <span>
+                      <T t={f.pregunta} />
+                    </span>
+                    <ChevronDown aria-hidden className="faq-flecha size-5 shrink-0 text-marca-oscuro" />
+                  </summary>
+                  <p className="px-4 pb-4 text-[15px] leading-relaxed text-gris">
+                    <T t={f.respuesta} />
+                  </p>
+                </details>
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
     </>
   );
