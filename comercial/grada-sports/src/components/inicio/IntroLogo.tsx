@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import T, { bi } from "@/i18n/T";
 
 /** Lo que dura la animación de entrada, en milisegundos. Coincide con los tiempos de globals.css. */
 const DURACION = 2200;
@@ -12,7 +11,7 @@ const CLAVE = "grada:intro";
  * Controla la animación de entrada del logotipo de la portada.
  *  · La ENCIENDE un script de la cabecera (layout.tsx) poniendo `data-intro` en <html> antes del
  *    primer pintado: solo en la primera visita de la sesión y nunca con «reducir movimiento».
- *  · La animación es CSS. Aquí solo se apaga: a los 2,2 s, o antes si la persona pulsa «Saltar»,
+ *  · La animación es CSS. Aquí solo se apaga: a los 2,2 s, o antes si la persona
  *    toca una tecla, hace clic o mueve la rueda.
  */
 export default function IntroLogo() {
@@ -35,11 +34,5 @@ export default function IntroLogo() {
     return apagar;
   }, []);
 
-  /* Solo se ve mientras dura la animación (regla `.intro-saltar` de globals.css). Pulsarlo ya la
-     apaga: el `pointerdown` o el `keydown` de arriba llegan antes que el clic. */
-  return (
-    <button type="button" className="intro-saltar cristal fixed top-3 right-3 z-[60] min-h-11 items-center px-4 text-[13px] font-medium tracking-[0.06em] uppercase">
-      <T t={bi("Saltar animación", "Saltar animación")} />
-    </button>
-  );
+  return null;
 }

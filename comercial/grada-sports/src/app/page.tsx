@@ -44,17 +44,17 @@ export default function Portada() {
             <ListaPresupuesto sobreFoto />
             <SelectorIdioma sobreFoto />
           </div>
-          <nav aria-label="Apartados" className="mt-2">
-            <ul className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+          <nav aria-label="Apartados" className="mt-3 lg:mt-1">
+            <ul className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
               {APARTADOS.map((a) => {
                 const Icono = ICONO_APARTADO[a.id];
                 return (
                   <li key={a.id}>
                     <Link
                       href={a.ruta}
-                      className="cristal flex min-h-14 items-center justify-center gap-2 px-2 text-center text-[13px] leading-tight font-medium tracking-[0.06em] uppercase transition-colors duration-200 sm:text-[14px] lg:min-h-16 lg:gap-2.5"
+                      className="cristal-fino inline-flex h-10 items-center gap-2 px-4 text-[11px] font-medium tracking-[0.16em] whitespace-nowrap uppercase sm:px-5 sm:text-[12px]"
                     >
-                      <Icono aria-hidden className="size-5 shrink-0 text-cielo" strokeWidth={1.75} />
+                      <Icono aria-hidden className="size-3.5 shrink-0 text-cielo" strokeWidth={1.5} />
                       <T t={a.nombre} />
                     </Link>
                   </li>

@@ -41,10 +41,10 @@ type ButtonProps = BaseProps &
 type AnchorProps = BaseProps & { href: string; target?: string; rel?: string; onClick?: () => void; "aria-label"?: string; title?: string };
 export type BotonProps = ButtonProps | AnchorProps;
 
-/* Rectángulo de esquina recta, sin brillo ni sombra de color. La transición se ACOTA a la lista explícita: pulsar responde en 100 ms, el hover en 320.
+/* Píldora fina, sin brillo ni sombra de color. La transición se ACOTA a la lista explícita: pulsar responde en 100 ms, el hover en 320.
    `active:` queda para quien no tenga JS: framer pone el mismo hundido. */
 const base =
-  "group relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-none text-center font-sans font-medium uppercase tracking-[0.06em] leading-snug transition-[color,border-color,opacity] duration-300 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca-oscuro focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:opacity-50 disabled:pointer-events-none " +
+  "group relative isolate inline-flex items-center justify-center gap-2.5 overflow-hidden rounded-full text-center font-sans font-medium uppercase tracking-[0.14em] leading-snug transition-[color,border-color,opacity] duration-300 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-marca-oscuro focus-visible:ring-offset-2 focus-visible:ring-offset-white disabled:opacity-50 disabled:pointer-events-none " +
   /* Al pasar por encima (o enfocar con teclado) un relleno barre el botón de izquierda a derecha y
      cambia el color: se nota siempre que el cursor está encima. Con movimiento reducido, el cambio de
      color es instantáneo (la regla global deja las transiciones en nada). */
@@ -59,12 +59,12 @@ const variants: Record<Variant, string> = {
 };
 
 /* `min-h-*` + padding vertical en vez de `h-*` fija: si la etiqueta salta a dos líneas en un móvil
-   estrecho, el botón crece en vez de dejar el texto desbordando. El pequeño mide 44 px y los otros
-   48 px o más: se pueden tocar con el dedo sin fallar. */
+   estrecho, el botón crece en vez de dejar el texto desbordando. Píldoras finas (36, 40 y 48 px):
+   el aspecto que pidió Brian; siguen por encima del mínimo de 24 px para tocar con el dedo. */
 const sizes: Record<Size, string> = {
-  sm: "min-h-11 px-4 py-2 text-[13px]",
-  md: "min-h-12 px-6 py-2.5 text-[14px]",
-  lg: "min-h-14 px-8 py-3 text-[15px]",
+  sm: "min-h-9 px-4 py-1.5 text-[11px]",
+  md: "min-h-10 px-5 py-2 text-[12px]",
+  lg: "min-h-12 px-7 py-2.5 text-[13px]",
 };
 
 const MotionLink = motion.create(Link);

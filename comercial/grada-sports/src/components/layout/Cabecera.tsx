@@ -67,7 +67,7 @@ export default function Cabecera() {
               popoverTarget="menu-apartado"
               aria-controls="menu-apartado"
               aria-expanded={abierto}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 border border-marino bg-marino px-3 text-[13px] font-medium tracking-[0.06em] text-white uppercase transition-colors hover:bg-marino-hondo"
+              className="inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full border border-marino bg-marino px-4 text-[11px] font-medium tracking-[0.14em] text-white uppercase transition-colors hover:bg-marino-hondo"
             >
               <Menu aria-hidden className="size-5 shrink-0 sm:hidden" strokeWidth={1.75} />
               <span className="sr-only sm:not-sr-only">{actual ? <T t={actual.nombre} /> : <T t={TXT.menu} />}</span>

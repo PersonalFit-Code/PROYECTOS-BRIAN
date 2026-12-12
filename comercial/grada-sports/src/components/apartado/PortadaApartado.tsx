@@ -38,7 +38,7 @@ export default function PortadaApartado({ apartado, children }: { apartado: Apar
               const ancla = s.href.includes("#");
               return (
                 <li key={s.href}>
-                  <Link href={s.href} className="cristal inline-flex min-h-11 items-center gap-2 px-3.5 text-[13px] font-medium tracking-[0.04em] transition-colors">
+                  <Link href={s.href} className="cristal-fino inline-flex h-9 items-center gap-1.5 px-4 text-[11px] font-medium tracking-[0.14em] uppercase">
                     <T t={s.nombre} />
                     {ancla ? <ArrowDown aria-hidden className="size-3.5 shrink-0 text-cielo" /> : <ArrowRight aria-hidden className="size-3.5 shrink-0 text-cielo" />}
                   </Link>

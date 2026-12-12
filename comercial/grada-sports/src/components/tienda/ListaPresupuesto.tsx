@@ -46,15 +46,15 @@ export default function ListaPresupuesto({ sobreFoto = false }: { sobreFoto?: bo
         aria-label={`${TXT.titulo[idioma]}: ${cuenta}`}
         onClick={() => ventana.current?.showModal()}
         className={cn(
-          "relative inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 px-2.5 text-[13px] font-medium tracking-[0.06em] uppercase transition-colors",
-          sobreFoto ? "cristal" : "border border-marino bg-white text-marino hover:bg-niebla",
+          "relative inline-flex h-9 min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-full px-3 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors",
+          sobreFoto ? "cristal-fino" : "border border-marino/25 bg-white/60 text-marino hover:border-marino",
         )}
       >
-        <ClipboardList aria-hidden className="size-5 shrink-0" strokeWidth={1.75} />
+        <ClipboardList aria-hidden className="size-4 shrink-0" strokeWidth={1.5} />
         <span className="hidden md:inline">
           <T t={TXT.corto} />
         </span>
-        <span data-lista-cuenta aria-hidden className={cn("cifras inline-flex min-w-6 items-center justify-center rounded-full px-1.5 text-[12px] leading-6 font-bold", n > 0 ? "bg-marca-oscuro text-white" : sobreFoto ? "bg-white/25 text-white" : "bg-niebla text-marino")}>
+        <span data-lista-cuenta aria-hidden className={cn("cifras inline-flex min-w-5 items-center justify-center rounded-full px-1 text-[10px] leading-5 font-bold", n > 0 ? "bg-marca-oscuro text-white" : sobreFoto ? "bg-white/25 text-white" : "bg-niebla text-marino")}>
           {n}
         </span>
       </button>

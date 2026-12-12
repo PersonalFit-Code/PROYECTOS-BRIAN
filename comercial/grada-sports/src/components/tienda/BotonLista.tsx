@@ -24,12 +24,12 @@ export default function BotonLista({ producto, grande = false, className }: { pr
       onClick={() => alternarEnLista({ id: producto.id, nombre: producto.nombre, slug: producto.slug })}
       className={cn(
         "inline-flex items-center justify-center gap-2 border text-center leading-tight font-medium tracking-[0.06em] uppercase transition-colors",
-        grande ? "min-h-14 px-6 py-3 text-[15px]" : "min-h-11 px-2 py-1.5 text-[12px]",
-        dentro ? "border-marino bg-marino text-white" : "border-linea bg-white text-marino hover:border-marino",
+        grande ? "min-h-12 rounded-full px-6 py-2.5 text-[13px]" : "min-h-9 rounded-full px-3 py-1 text-[11px]",
+        dentro ? "border-marino bg-marino text-white" : "border-marino/25 bg-white text-marino hover:border-marino",
         className,
       )}
     >
-      {dentro ? <Check aria-hidden className="size-4 shrink-0" /> : <Plus aria-hidden className="size-4 shrink-0" />}
+      {dentro ? <Check aria-hidden className="size-3.5 shrink-0" /> : <Plus aria-hidden className="size-3.5 shrink-0" />}
       <span>
         <T t={dentro ? TXT.dentro : TXT.anadir} />
         <span className="sr-only">: {producto.nombre}</span>
