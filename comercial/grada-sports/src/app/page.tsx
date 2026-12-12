@@ -4,6 +4,7 @@ import { ICONO_APARTADO } from "@/components/apartado/iconos";
 import Asistente from "@/components/asistente/Asistente";
 import IntroLogo from "@/components/inicio/IntroLogo";
 import MapaGalicia from "@/components/inicio/MapaGalicia";
+import MenuMovil from "@/components/inicio/MenuMovil";
 import SelectorIdioma from "@/components/layout/SelectorIdioma";
 import ListaPresupuesto from "@/components/tienda/ListaPresupuesto";
 import Logotipo from "@/components/ui/Logotipo";
@@ -40,11 +41,16 @@ export default function Portada() {
         </div>
 
         <div className="intro-despues container-page pt-2 pb-2 lg:pt-4">
-          <div className="flex items-center justify-end gap-2">
-            <ListaPresupuesto sobreFoto />
-            <SelectorIdioma sobreFoto />
+          <div className="flex items-center justify-between gap-2 md:justify-end">
+            <MenuMovil />
+            <div className="flex items-center gap-2">
+              <ListaPresupuesto sobreFoto />
+              <span className="hidden md:contents">
+                <SelectorIdioma sobreFoto />
+              </span>
+            </div>
           </div>
-          <nav aria-label="Apartados" className="mt-3 lg:mt-1">
+          <nav aria-label="Apartados" className="mt-3 hidden md:block lg:mt-1">
             <ul className="flex flex-wrap justify-center gap-2 sm:gap-2.5">
               {APARTADOS.map((a) => {
                 const Icono = ICONO_APARTADO[a.id];

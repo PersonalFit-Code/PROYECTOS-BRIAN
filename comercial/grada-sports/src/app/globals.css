@@ -564,3 +564,64 @@ html:has(dialog[open]) {
 @media (prefers-reduced-transparency: reduce) {
   .cristal-fino { background: rgb(14 59 82 / 0.9); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
+
+/*
+ * MENÚ DE LA PORTADA EN EL MÓVIL · hoja de cristal a pantalla completa (popover nativo).
+ * Entra fundiéndose y los apartados suben escalonados (`--i`). Sin movimiento: aparece sin más.
+ */
+.menu-movil {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #fff;
+  background: rgb(10 44 62 / 0.72);
+  -webkit-backdrop-filter: blur(26px) saturate(1.5);
+  backdrop-filter: blur(26px) saturate(1.5);
+}
+.menu-movil a:focus-visible,
+.menu-movil button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .menu-movil { background: rgb(10 44 62 / 0.97); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .menu-movil { background: var(--color-marino-hondo); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-movil {
+    opacity: 0;
+    transition:
+      opacity 0.25s ease-out,
+      display 0.25s,
+      overlay 0.25s;
+    transition-behavior: allow-discrete;
+  }
+  .menu-movil:popover-open {
+    opacity: 1;
+  }
+  @starting-style {
+    .menu-movil:popover-open {
+      opacity: 0;
+    }
+  }
+  .menu-movil:popover-open .menu-movil-item {
+    animation: menu-sube 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(0.06s + var(--i, 0) * 0.06s);
+  }
+  @keyframes menu-sube {
+    from {
+      opacity: 0;
+      translate: 0 14px;
+    }
+  }
+}
